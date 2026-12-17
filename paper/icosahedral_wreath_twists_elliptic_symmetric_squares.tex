@@ -1,0 +1,876 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,array,enumitem,needspace}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Elliptic Curves Break the Icosahedral Barrier, No Extra Assumptions Needed},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Icosahedral and Wreath Twists of Elliptic Symmetric Squares]{Elliptic Curves Break the Icosahedral Barrier, No Extra Assumptions Needed}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11F70, 11F80; Secondary 11R39, 11G05}
+\keywords{symmetric square, icosahedral representations, wreath products, automorphic L-functions, functional equations}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.1\baselineskip}
+\footnotesize First version: December 18, 2026. This version: December 18, 2026.
+\end{center}
+\vspace{0.35\baselineskip}
+
+\begin{abstract}
+This is Part~III of a series on Chebotarev--Sato--Tate laws for abelian surfaces in towers of number fields. Let $K/F$ be an $S_5$-extension of a totally real field in which every complex conjugation is a double transposition. For any non-CM elliptic curve over $F$, the symmetric square twisted by either irreducible five-dimensional representation of $S_5$ has meromorphic continuation to the whole plane, the completed functional equation with the prescribed local factors, and no zeros or poles on the two closed exterior half-planes in unitary normalization, also after any unitary Hecke twist. No modularity hypothesis on an icosahedral binary and no zero-free hypothesis on a zeta function is needed. For the wreath products $A_5\wr C_2$ and $S_5\wr C_2$ whose complex conjugations are pairs of double transpositions, the corresponding $L$-products of a tempered non-CM elliptic binary on the ordering field have degrees $36$ and $144$ and are entire. With additional totally real or CM Galois factors and no binary modularity assumption we obtain meromorphic continuation, the completed equation and units on the exterior half-planes. Elementary steps of the proofs are verified in Lean.\footnotemark
+\end{abstract}
+\footnotetext{Theorem E and the other results on meromorphic continuation, functional equations and nonvanishing remain outside Lean. Selected finite group-theoretic and character identities used in their proofs are verified in Lean 4, among them (8.1), (8.5), (8.10), (9.4), (9.7) and (8.6) for the finite data without the line twist, together with the degrees and character norms of the wreath traces of degrees 9 and 36; so are, given the stated limits of prime means and analytic input, the moments of Section 8.9 and the Landau step of Section 8.3(c). These proofs are checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Lean source: \url{https://github.com/david44hello/paper_icosahedral-wreath-twists-elliptic-symmetric-squares/tree/v1/lean}}
+
+\section*{Introduction}
+
+This paper is Part~III of a series on Chebotarev--Sato--Tate laws for abelian surfaces in towers of number fields. Part~I \cite{PartI} proves the joint laws for all $33$ nongeneric Sato--Tate groups of abelian surfaces over $\mathbb Q$ in such towers (Theorems~A and~B), and Part~II \cite{PartII} treats simultaneous splitting fields and solvable kernels (Theorems~C and~D). Here we treat finite twists by the icosahedral fives of an $S_5$-extension and by two wreath products (Theorem~E). Part~IV \cite{PartIV} treats the moments of generic and mixed-signature surfaces (Theorems~F--I).
+
+Every part of the series retains the numbering of sections, theorems and displayed equations of the whole series. This paper consists of Sections~8 and~9. References to Sections~2--4, to Theorems~A and~B and to displays numbered $(2.x)$--$(4.x)$ are to Part~I. References to Sections~5--7, to Appendices~A and~B and to displays $(5.x)$--$(7.x)$ are to Part~II. In particular the conventions for normalized cohomology, local parameters and completed equations are those of \S\S2.1--2.2 of Part~I. A unit on a closed half-plane means a meromorphic function holomorphic and nonzero at every point there.
+
+\needspace{4\baselineskip}
+\subsection*{Main result}
+\setcounter{maintheorem}{4}
+\begin{maintheorem}\label{thm:E}
+Let $K/F$ be an $S_5$-extension of a totally real field with each complex conjugation a double transposition. For any non-CM elliptic curve over $F$ the symmetric square against either irreducible five has whole-plane meromorphy, the completed equation with the prescribed local factors, and no zeros or poles on the two closed exterior half-planes in unitary normalization. This includes arbitrary unitary Hecke twists. For the wreath products $A_5\wr C_2$ and $S_5\wr C_2$ with conjugations pairs of double transpositions, the corresponding products of \S9.2 for a genuine tempered non-CM elliptic binary on the ordering field have degrees 36 and 144 and are entire. With arbitrary additional totally real or CM Galois factors and no binary modularity assumption the result in \S9.3 is meromorphy, the completed equation and exterior units.
+\end{maintheorem}
+The distinction is analytic. The ordinary symmetric five is extracted by division from a tensor induction of a three. For the alternating wreath that tensor induction is itself irreducible, and in the symmetric wreath its orbit is obtained by positive induction. Signed Brauer induction used to remove a modularity assumption can reintroduce denominators. We make no finite-order assertion for the general meromorphic Asai quotients.
+
+
+\needspace{4\baselineskip}
+\subsection*{Relation to earlier work}
+In the finite $S_5$ problem Calegari \cite[Theorems 1.1--1.2]{Cal} uses a local condition at five for the modularity input for an icosahedral binary and a real zero-free hypothesis for the zeta function of a quadratic extension of a sextic field. Here \cite{PS} supplies the totally odd binary over the totally real sign field. For the geometric symmetric-square tensor in Theorem E we use neither of those hypotheses. The conclusion for the five-dimensional twists is meromorphic continuation, the equation and exterior units. The entire products in \S9.2 use positive inductions.
+
+\textbf{Guide to the proofs.} Section~8 constructs a quotient for the symmetric five, adds auxiliary ramification at split places, proves the completed equation and the comparison near one, and extends it to real and CM factors, mixed layers, five-letter coefficients over a CM base and a binary on the sign field; it ends with paired and exchanged binary products and the resulting surface moments. Section~9 treats the exchanged icosahedral threes, the two wreath products of Theorem~E, additional real or CM factors, class weights on the two components and a ratio criterion for arbitrary finite twists.
+
+
+\setcounter{section}{7}
+\section{The symmetric five and its completed equation}\label{sec:8}
+
+\needspace{4\baselineskip}
+\subsection{A quotient for the symmetric five}\label{subsec:8.1}
+\begin{theorem}
+Let $K/F$ be Galois with group $S_5$, with $F$ totally real and each real conjugation a double transposition. Let $\pi$ be a unitary binary cusp on $F$. For every intermediate $E$, every finite representation $\tau$ through $K/E$, and every unitary Hecke character $\chi$ of $F$, the completed product for
+\[
+(\operatorname{Sym}^2\pi)|_E\otimes\tau\otimes\chi_E
+\]
+is single-valued meromorphic on the whole plane. Here restriction means the prescribed local parameters. This includes the untwisted product over the sextic five-normalizer field, and the twists by both extensions of the alternating five over $F$. No zeta zero exclusion, fifth symmetric-power transfer or conjectural tensor transfer is used. This conclusion is about meromorphy, including the actual completion. Division in the argument does not prove entireness. For tempered binary input the exact equation follows from the local comparison in \S\S8.2--8.3.
+\end{theorem}
+The key identity, over the ground field, holds also with the quadratic Asai parameter of \textbf{any binary cusp on the sign field} in place of the symmetric square. In this case the full rank-four parameter replaces the symmetric square in the conclusion. The latter is not being assumed to have a binary antecedent over the ground field.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(a) The finite tensor induction.}
+
+Let $D$ be the sign field, $\epsilon$ the sign character, $V$ the standard four of $S_5$ and $W$ the five in $\operatorname{Sym}^2 V=1+V+W$. Take either of the real three-dimensional irreducibles $U$ of $A_5$. With positive swap convention, quadratic tensor induction gives
+
+\begin{equation}\label{eq:8.1}\tag{8.1}
+\operatorname{As}^+_{D/F} U=V+W.
+\end{equation}
+Indeed on $A_5$ its trace is the product of the two different three-characters. At orders $1,2,3,5,5$ these products are $9,1,0,-1,-1$, exactly the sums of the four and five. On the other coset the trace is $\operatorname{tr}U(g^2)$ by the swap. At a transposition, a four-cycle and a disjoint transposition and three-cycle it is $3,-1,0$ respectively. The corresponding four traces are $2,0,-1$ and the five traces are $1,-1,1$. This determines (8.1), including which sign occurs.
+
+The three has a unitary cuspidal match $\alpha$ over $D$. Here $D$ is totally real. Lift the icosahedral projective binary by Tate vanishing (Patrikis, Theorem 2.1.1, using determinant-one representatives and a finite-valued correcting cochain by compactness). Every real conjugation is a nonscalar involution, hence the lift is totally odd. Apply Pilloni--Stroh \cite[Th\'eor\`eme 0.3]{PS}, then Gelbart--Jacquet to its adjoint. Nontrivial binary self twists are excluded by taking determinants and restricting the putative twist to the projective kernel, then using perfection of $A_5$. We only need good matching. The standard four has a weak automorphic match $\mathcal V$ over $F$ by Ramakrishnan \cite{Ram02}, Theorem D(a), applied to the binary over $D$. The tensor of the two projectively different binary types on $A_5$ is the four projectively. Indeed its squared absolute trace has average one by the same adjoint table, and the central signs cancel on the common binary cover, leaving the unique four. The projective centralizer is trivial by perfection and Schur, so the projective identification extends to the whole group. Align by a finite scalar character, accounting for either swap convention. An isobaric match is sufficient below.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) The quotient.}
+
+For a binary cusp $\lambda$ over $D$ write $T=\operatorname{As}^+_{D/F}\lambda$ at the parameter level. At good places this has an automorphic realization by Ramakrishnan's same theorem. If $\lambda$ is a unitary sum of two lines, the same assertion follows by expanding the tensor induction. Take the rank-six transfer $\Sigma=\lambda\boxtimes\alpha$ on $D$ by Kim--Shahidi, Theorem A (distribute for lines). For the moment omit sufficiently many places $S$, including infinity and ramification. Then
+
+\begin{equation}\label{eq:8.2}\tag{8.2}
+L^S_F(s,T W\chi)
+   =\frac{L^S_F(s,\operatorname{As}^+_{D/F}(\Sigma\otimes\nu))}
+                {L^S_F(s,T\times(\mathcal V\otimes\chi))}.
+\end{equation}
+Here choose a unitary Hecke character $\nu$ of $D$ restricting to $\chi$ on the diagonal id\`ele classes of $F$. The embedding of id\`ele classes is closed, by compactness of the norm-one part and the squaring map on positive moduli. Character extension for locally compact abelian groups applies. Include the primes of $\nu$ in $S$. The tensor induction of $\nu$ corresponds to that restriction by class field transfer. In particular this is $\chi$, not its square. A reversal of the Asai convention can be corrected by taking a lift of $\chi\epsilon$.
+
+For (8.2), tensor induction commutes with tensor product by regrouping the slots, because the same swap operates on each. At split primes this is ordinary tensor multiplication. At inert primes the two swap actions taken together become the single swap of the paired slots. Thus (8.1) gives the numerator the parameter $T(V+W)\chi$. This is an identity of good polynomials at every retained prime. It does not use analytic uniqueness on a sparse set.
+
+The numerator is meromorphic by the analytic Asai theorem \cite[\S\S2.A and 4.B, Theorem 4.3]{GrS}. There is no rank-six cuspidality requirement here. For a sum, distribute the two slots. Every diagonal term is an Asai function of a constituent. Each unordered pair of distinct positions gives ordinary induction of the tensor of one constituent with the conjugate of the other, hence a Rankin function over $D$. This works also for repeated constituents. Any real exponents in an isobaric decomposition simply translate the functions, by twice the exponent on a diagonal term. Similarly the denominator is meromorphic by ordinary Rankin theory. Local factors omitted from these meromorphic functions can be deleted by reciprocal polynomials and reciprocal gamma factors. Restore the finitely many \textbf{prescribed} local factors of the left side, all meromorphic individually. This proves the rank-four assertion for both $W$ and $W\epsilon$ by varying $\chi$.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) Extracting the symmetric square and changing the ground.}
+
+Take $\lambda=\pi_D$ by cyclic transfer. With positive swap the symmetric subspace extends without sign and the alternating line with sign. Thus
+
+\[
+T=\operatorname{Sym}^2\pi+\epsilon\det\pi .
+\]
+Divide (8.2) by the product of the finite five twisted by $\epsilon\det\pi\,\chi$. This last product is meromorphic by integral Brauer induction and Hecke theory, valid for arbitrary unitary line twists. This proves the two missing five products. The other finite types are the lines, $V$ and $V\epsilon$, and the induction of $U$ of rank six. For these use the usual symmetric-square transfer and standard or Rankin theory. For the general $T$ assertion use its weak match instead. Inducing $\tau$ to the whole group now proves the theorem by local projection, including after inserting every prescribed factor. In particular the sextic permutation is $1+\epsilon W$, by counting the fixed Sylow five-subgroups. Indeed their numbers for the classes of cycle shapes identity, two, two-two, three, three-two, four and five are respectively six, zero, two, zero, zero, two and one. These follow by counting elements of each shape in the affine normalizer of order twenty and double counting. Subtract the constant and compare with the sign twist of the displayed five.
+
+An alternative presentation for the sextic uses just one Asai numerator and the two denominators from (8.2) and the determinant line, together with the ordinary symmetric-square product. Its poles in the open strip can only come from zeros of the denominators or poles of the numerator after finite corrections. Thus one cannot conclude entireness by an appeal to holomorphy of the numerator alone.
+
+The proof works on any cyclic tower $F'/F$ disjoint from $K$, without any signature assumption on $F'$. The needed matches for $V$ and $U$ over $F'$ and $DF'$ come by cyclic change from $F$ and $D$. They stay cuspidal by irreducibility of the finite restrictions and the endomorphism pole count at one. For tower fields containing $D$ the alternating types are available directly by cyclic changes of the two binary, adjoint, tensor and symmetric fourth transfers. This supplies meromorphy of the missing symmetric-square products along the tower family of the sextic reduction, including all lower characters.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(d) Scope.}
+
+This argument proves continuation with all local factors but has deliberately used only the unramified dictionary for Asai products. To infer the precise completed equation from this particular quotient one must also identify the ramified local gamma factors with the prescribed tensor inductions, including the induction constants globally. No such comparison is required for the stated meromorphy. For the symmetric-square application with tempered binary, \S\S8.2--8.3 give a separate proof of the completed equation by moving auxiliary ramification. The conclusion for $\operatorname{Sym}^2\pi$ does not cover arbitrary positive symmetric degree.
+
+
+\needspace{4\baselineskip}
+\subsection{Auxiliary ramification at split places}\label{subsec:8.2}
+\textbf{Comparison.} Let $D/F$ be quadratic with all infinite places split. Suppose $U$ is an orthogonal three with finite $A_5$ image over $D$, with a strong cuspidal match there. Let $\pi$ be a tempered unitary binary cusp over $F$. Let $\nu$ be any unitary Hecke character on $D$. Put
+
+\[
+\Sigma=(\pi_D\boxtimes U)\otimes\nu .
+\]
+Use the Kim--Shahidi all-place binary by ternary tensor and distribute over sums. Then the Asai product of $\Sigma$, \textbf{formed with the prescribed tensor induction of its parameters at every place}, is meromorphic on the whole plane with the exact equation, including the product of the prescribed epsilon factors. Either sign works. This includes the numerator of (8.2) when applying it to the symmetric square of a non-CM Hilbert binary. We give the normalization of the Langlands--Shahidi comparison explicitly.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(a) A restricted choice of ramification.}
+
+Given a number field $M$ over $F$ containing $D$, a finite set of places $S$ of $M$ and local characters of exponent dividing a prime $p$ there, one can globalize them with exponent dividing $p$, introducing ramification elsewhere only at primes of absolute degree one over $\mathbb Q$. In particular after including the ramification of $D/F$ in $S$, all the new places lie above split primes of $F$ in $D$.
+
+Here is the argument in id\`ele classes. Include the infinite places with compatible local choices. The image of the finite product of local groups modulo $p$-th powers is to be tested in
+
+\begin{equation}\label{eq:8.3}\tag{8.3}
+\mathbb A_M^\times/
+ \bigl(M^\times(\mathbb A_M^\times)^p
+           \prod_{w\notin S\cup Q}\mathcal O_w^\times\bigr),
+\end{equation}
+where $Q$ is a finite set of allowed new primes. This is a finite quotient by the ideal class and local unit finiteness theorems. A relation in the kernel must come from some $x\in M^\times$ with valuations divisible by $p$ off $S$, and with $x$ a local $p$-th power at every member of $Q$. The possible classes of $x$ form a finite group modulo global $p$-th powers, by finiteness of the class group and finite generation of the $S$-units. For each nontrivial such class choose one degree-one prime away from the exclusions where it is not a $p$-th power. Indeed adjoining the $p$-th roots of unity has degree prime to $p$. Take a nonidentity Frobenius on the Kummer radical over that cyclotomic extension, trivial on the cyclotomic extension itself. Finite Chebotarev over $M$ supplies positive density, and primes not of absolute degree one have density zero. This makes the local map injective. Extend the prescribed character by vector-space duality on (8.3) and apply class field theory. This works also at $p=2$, with no higher two-power prescription.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) One auxiliary three for each nonsplit place.}
+
+Take a finite set of places of $F$ including all infinite places, all ramification in the data, in $D/F$ and in the additive character, and at least one finite nonsplit place. For a prescribed change of Asai sign choose its extending character before this step and include its ramification as well. Let $S_0$ comprise just the finite nonsplit places in it. Let $s=|S_0|$. At the unique $D$-place over $v\in S_0$, the image of $U$ is a solvable subgroup of $A_5$. It is contained in $A_4$, $S_3$ or the dihedral group of order ten, by considering the orbits on five letters and the normalizer of a five-Sylow. In the transitive case a solvable transitive group of prime degree has a regular normal elementary abelian subgroup by minimal normality. Therefore the following list suffices.
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item On a cyclic or Klein subgroup the type is a sum of lines of prime order or trivial.
+\item On $S_3$ or the dihedral ten it is a line plus induction of a character of order three or five from the rotations, by the two opposite weights and the axis.
+\item On $A_4$ it is induced from a nontrivial quadratic character of the Klein four. The three nontrivial weights form one orbit.
+\end{itemize}
+For each $v$ construct a rank-three finite representation $U_v$ over $D$ having exactly that parameter at the specified place, and three trivial lines at all other places over $S_0$. For each inducing extension of degree two or three globalize the cyclic extension by \S8.2(a), prescribing splitting at the other specified places. Then use \S8.2(a) over this new field for the indicated character, prescribing triviality on those other fibres. Lines are simpler. All additional ramification lies above places split in $D/F$. Enlarging the finite exclusion by all places above those new base primes leaves $S_0$ unchanged. The $U_v$ have all-place automorphic matches by prime cyclic induction and class field theory.
+
+Define two actual sums over $D$
+
+\begin{equation}\label{eq:8.4}\tag{8.4}
+U_{\mathrm{left}}= U\oplus 1^{\oplus 3(s-1)},\qquad
+       U_{\mathrm{right}}= \bigoplus_{v\in S_0} U_v .
+\end{equation}
+They have equal rank and are locally identical at every member of $S_0$. Both are unramified at all other finite nonsplit places. Form $\Sigma_{\mathrm{left}},\Sigma_{\mathrm{right}}$ by tensoring each with $\pi_D$ and twisting by $\nu$. Use the binary tensor theorem of Ramakrishnan and the binary by ternary theorem of Kim--Shahidi, or cyclic induction after changing $\pi_D$ to the corresponding cyclic fields on the right. The latter argument directly gives all-place matches on the right. Equality as local parameters on $S_0$ requires the all-place assertion for $\pi_D\boxtimes U$ on the left. These are tempered isobaric sums, hence generic locally.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) The quotient principle.}
+
+We state precisely the analytic input. For the quadratic Asai function use the Langlands--Shahidi partial functional equation for the Siegel parabolic of the quasisplit even unitary group, and multiplicativity of its local factors under normalized generic parabolic induction. See Shahidi, \emph{A proof of Langlands' conjecture on Plancherel measures} (Ann. Math. 1990), the multiplicativity and global functional equation, and \emph{Eisenstein Series and Automorphic L-Functions} (2010), with the Asai identification in Grbac--Shahidi (2015) \S2.A. For the opposite sign twist by an extension of the quadratic character. Choose a common global additive character on $F$ and compatible trace characters.
+
+Here is the consequence used. For two tempered unitary isobaric sums of the same rank on $D$ which agree locally at all nonsplit members of a finite omission as above, the quotient of their \textbf{prescribed complete} Asai products has the predicted equation with all epsilon factors. For cusps, write the partial functional equations, with the gamma factors at the omitted places on the other side. At split places the normalized gamma factor is the ordinary Rankin gamma factor of the two components. Its gamma factor is the parameter gamma factor by local Langlands for pairs. At nonsplit omitted places the two factors are identical by local isomorphism. So are the two prescribed factors. At unramified places the partial products already use the prescribed factors. Reinsert the omitted factors on both sides. This proves the assertion.
+
+We make the normalization explicit. Fix the sign convention for the tensor swap at the outset. Choose any line $\mu$ of $D$ extending the quadratic character on $F$ \textbf{before} choosing $S_0$, including all its ramification in the omission. Existence follows from the closed subgroup argument in \S8.1(b). If the label for a diagonal block in the ambient Siegel parabolic differs from the one in its own rank, use this same $\mu$ in the individual partial equation and local multiplicativity. Its tensor induction multiplies the diagonal parameter by the quadratic sign. At split places use both components. At a nonsplit place put $\psi_{D,v}=\psi_v\circ\operatorname{Tr}_{D_v/F_v}$. In the normalization in which induction of a Weil parameter of dimension $a$ contributes $\lambda_v^a$ to its epsilon constant, multiplicativity for $\Sigma=\boxplus_i\sigma_i$, $n_i=\deg\sigma_i$, reads
+
+\[
+\begin{aligned}
+ \gamma_v(s,\Sigma,\mathrm{As}^{e},\psi_v)
+   &=\prod_i\gamma_v(s,\sigma_i,\mathrm{As}^{e},\psi_v)\\
+   &\quad{}\cdot\prod_{i<j}\lambda_v^{n_i n_j}
+                \gamma_{D_v}(s,\sigma_i\times\sigma_j^c,\psi_{D,v}).
+\end{aligned}
+\]
+Here $e$ labels the common swap sign after this adjustment. At a split place the second product uses both components and $\lambda_v=1$. A pair of distinct summand positions contributes once, also for isomorphic summands. This is the normalized factor formula \cite{Sh90}, \cite{Sh10}, not a formula for bare intertwining coefficients. Indeed the diagonal tensor blocks retain the ambient swap, and the two rectangles indexed by $i,j$ and $j,i$ are exchanged. The latter form one induced block, unchanged by the quadratic sign. Passing between trace and induction conventions in the product of global equations is harmless separately on each side since $\prod_v\lambda_v=1$, with all nontrivial factors included in the omission and exponent $\sum_{i<j}n_i n_j$ constant in $v$ for that side. The two lists of global constituent ranks need not agree. For the archimedean local coefficients see \cite{Sh85}.
+
+For comparison, in the p-adic normalization of \cite[\S5]{He10} the notation $I(\sigma)$ means tensor induction of the Weil--Deligne parameter. Formula $(*)_{\mathrm{As}}$ in \cite[\S4, p. 652]{He23} identifies the normalized Langlands--Shahidi gamma factor, including a character of the lower field, with the gamma factor of $I(\sigma)$ tensored by that lower character. The character is incorporated there by a character upstairs restricting to it on the diagonal, exactly as above. Together with \cite[Theorem 5.2]{He10} this is an independent local comparison, with an opposite swap obtained by the quadratic character. The earlier equality for gamma up to a root of unity alone would not suffice. We give the global argument using matching nonsplit data, so it does not depend on replacing individual ramified gamma factors by this comparison.
+
+For global sums multiply the diagonal partial functional equations \cite[Sh10]{Sh90}, with the Asai identification and analytic properties of \cite[\S2.A and Theorem 4.3]{GrS}, and the ordinary Rankin partial equations of the cross terms. The formula just given identifies the entire omitted gamma factor independently of the global decomposition. Meromorphy follows from the same diagonal and cross decomposition.
+
+Apply the principle to (8.4). It remains to show that the ordinary individual equations for every other term are already available with the prescribed factors.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(d) Resolving the auxiliary terms.}
+
+Use the identity of actual parameters
+
+\begin{equation}\label{eq:8.5}\tag{8.5}
+\operatorname{As}^+(A\oplus B)
+   =\operatorname{As}^+(A)+\operatorname{As}^+(B)
+                  +\operatorname{Ind}_{D/F}(A\otimes B^c),
+\end{equation}
+where $c$ is the other embedding. Every cross term of (8.4), after forming the $\Sigma$'s, has the Rankin equation by the genuine matches over $D$. For each line summand the Asai is the twist of $\operatorname{Sym}^2\pi+\epsilon\det\pi$ by the restriction of the combined line to the diagonal. Use the all-place symmetric square and Hecke theory.
+
+For an induced piece $I=\operatorname{Ind}_{P/D}\theta$ with $P/D$ cyclic of prime degree $p=2$ or $3$, tensor induction of $(\pi_D\otimes\nu)I$ is the preceding symmetric-square-plus-line parameter times $\operatorname{As}^+ I$. The latter is monomial on ordered pairs of cosets. Its action on the set of lines factors through a subgroup of
+
+\[
+(C_p\times C_p)\rtimes C_2 ,
+\]
+with the two coordinates exchanged. This follows by taking the compositum with the conjugate of $P$. The scalar action on each fixed line can use a larger field and merely supplies a Hecke character on the point field. One uses the permuted basis before identifying any repeated weights.
+
+Every point field here is reached by successive extensions of degrees two or three. For $p=2$ use the two-group. For $p=3$ the diagonal order-three subgroup and the translation plane give a normal series with cyclic prime factors, also after intersection with a subgroup. Multiply the point stabilizer by successive terms of this series. The resulting indices are one or prime, giving the assertion without normality of the individual cubic steps.
+
+The binary $\pi$ has actual isobaric change along such a chain. Recall the cubic argument. A cubic induction of a line is matched by the rank-three character converse, since the tests are Hecke products with no pole unless the line extends downstairs. In the latter case use the permutation and its dihedral plane, or the cyclic formula. Apply the binary converse to the restricted cusp using Rankin products with those line inductions. The only possible pole comes from a twist of the dihedral plane, whose restriction already splits over the point field by Mackey. For the irreducible inductions all twists give entire completed Hecke functions, with the exact constants by induction. The determinants are global, the local restrictions are generic by temperedness, and the vertical bounds are the ordinary ones. This is the cubic method of Jacquet--Piatetski-Shapiro--Shalika with the empty-set character converse of Cogdell--Piatetski-Shapiro. Apply the symmetric-square transfer on the reached field, distributing over a binary sum of lines if necessary. Thus the whole auxiliary product has the required equation by projection. All arguments are parameter identities through the special linear variable. All local induction constants multiply to one.
+
+This settles all the terms on the right of (8.4) and all but the desired term on the left. Dividing the meromorphic identities gives the claimed exact equation. In particular the auxiliary construction does not require a general automorphic transfer for an Asai of rank six, or a full local identification for nonsplit ramified Asai factors.
+
+This proves the equation. No assertion about pole cancellation on division, and no separate bound on the order of the resulting meromorphic function, is needed for the comparison.
+
+
+\needspace{4\baselineskip}
+\subsection{The completed equation and the comparison near one}\label{subsec:8.3}
+\textbf{Result.} Let $K/k$ be an $S_5$ extension with $k$ totally real and all real conjugations mapping to double transpositions. One can also replace the base by a field $F$ obtained from $k$ by a tower of cyclic extensions, with $KF/F$ still of group $S_5$. Use $D/F$ for the sign field after this change. For any tempered binary cusp $\pi$ on $F$, the symmetric-square products of \S8.1 have the prescribed complete functional equation. For the exterior unit assertion below take $\pi$ attached to a non-CM regular Hilbert binary over a totally real field, or to its actual change with the prescribed local parameters and a binary Galois system irreducible on open subgroups. In this case for the two fives the products are also holomorphic on $\Re s>\beta$ for some $\beta<1$, and units on $\Re s\ge1$ and $\Re s\le0$. Poles in the open strip are not excluded by this argument.
+
+For clarity this uses the global functional equation and local multiplicativity input spelled out in \S8.2(c). We give both the finite matching argument and the comparison in an open strip.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(a) The small matches including the omitted places.}
+
+Start over $k$ and its sign quadratic, which is totally real. The two binary lifts on the sign field in \S8.1 are odd and have the Pilloni--Stroh matches there. Upgrade a weak binary finite match to all places as follows. With every unitary line twist the finite-image prescription has the full equation by Brauer induction and Hecke theory. It is meromorphic of finite order, and holomorphic on $\Re s>0$ by replacing the finitely many discrepant factors of the completed cuspidal function. Removed factors contribute inverse polynomials in the sense of reciprocal local $L$-functions, hence polynomials at finite places and reciprocal gamma factors at infinity. Inserted finite-image factors are regular there. Reflection gives entireness. The ordinary right and left estimates and Phragm\'en--Lindel\"of give the strip bounds. The binary character converse with no omissions applies, since the central character is the prescribed determinant and the local inputs are generic by temperedness. Strong multiplicity one identifies the binary everywhere.
+
+The adjoints give the two threes. For a finite binary lift $S$ with determinant $\delta$, the alternating five over the sign field is $\operatorname{Sym}^4 S\otimes\delta^{-2}$. Indeed a scalar $z$ acts by $z^4$ on the fourth power and by $z^{-4}$ on the correcting line. Kim's $A^4(S)=\operatorname{Sym}^4 S\otimes\delta^{-1}$ must therefore be twisted once more by $\delta^{-1}$ on the sign field, before descent. We call this the projective fourth power. The binary cross tensor gives the alternating four up to a scalar line. For the symmetric cube needed before the fourth, irreducibility follows on the binary icosahedral cover. For example if $a$ is the adjoint trace, the squared absolute trace of the cube is $(1+a)(a-1)^2$, with average one using the five class sizes $1,15,20,12,12$. For the projective fourth the squared absolute trace is $(a^2-a-1)^2$, again with average one. Use Gelbart--Jacquet, Ramakrishnan, Kim--Shahidi and Kim with all-place comparisons. Cuspidality also follows by the endomorphism pole count for an irreducible finite type. Indeed the finite order at one is given by the invariant dimension by Brauer induction, and the isobaric pole order is the sum of squares of multiplicities. The sixth-degree type downstairs comes from cyclic induction of one three. The two lifts of the ordinary four to $S_5$ differ by sign. The weak match chosen in \S8.1 for $V$ is cuspidal by the same pole count and tempered by quadratic change to the correct four upstairs. The archimedean comparison is exact since all infinite places split.
+
+Here are details ensuring that this last four matches even at the remaining finite places. At a local decomposition group the image in $S_5$ is solvable. If intransitive it lies in $S_4$ or $S_2\times S_3$, and if transitive it lies in the affine normalizer on five letters by primitivity and the solvable minimal normal subgroup argument. In the latter two metabelian groups all types are subnormal inductions of lines. Indeed choose a weight of the derived subgroup. Its stabilizer is normal, and on the weight space its image has commutator acting by scalars, hence is nilpotent. Every proper subgroup of $S_4$ is metabelian as well. For the full $S_4$ the restricted four is the trivial representation plus the standard three. The latter is induced from the line of a nontrivial Klein weight in the standard three, with index-three dihedral stabilizer. Thus the two irreducible probes are available individually. This describes all needed probes for the restricted $V$.
+
+Globalize each local probe separately. For a cyclic tower of lines use Grunwald--Wang after refining to cyclic prime steps of full local degree, allowing a larger global order for the final line. For a nonnormal cubic use approximation of a polynomial and a line on the resulting cubic. The cubic induction has a strong match by the character converse as in \S8.2(d). Compare the two global fours against the dual of each probe, twisting further by a finite line trivial at the selected place and highly ramified at all other finite exceptions. All other discrepant local factors and their duals then disappear. The Rankin and Brauer equations imply that the quotient of the remaining local factors is a unit on the entire plane. Indeed the parameters are tempered so it and its dual are units for $\Re s>0$, and the epsilon quotient is an exponential. The local quotient is rational in the inverse norm variable and one at zero in that variable, hence identically one. Its order comparison at $s=0$ gives the exact multiplicity of the selected irreducible Weil type with trivial auxiliary special linear action. Indeed a longer string contributes a positive shift. These multiplicities already fill dimension four. This proves the strong comparison. Cyclic changes retain every one of these comparisons over $F$ or $D$ with the corresponding image. No tower from the original $k$ to a mixed quintic or sextic has been presumed.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) Functional equation.}
+
+Apply \S8.2 to $\pi_D\boxtimes U$ with a line lifting the desired lower twist. Asai tensor induction commutes with tensor products on the entire parameter, by restricting the two special linear variables to the diagonal. The local identities at all places, including primes ramified in $K$, are therefore
+
+\begin{equation}\label{eq:8.6}\tag{8.6}
+\operatorname{As}^+\big((\pi_D\otimes U)\nu\big)
+       = (\operatorname{Sym}^2\pi+\epsilon\det\pi)(V+W)\chi .
+\end{equation}
+At a split place each Asai operation tensors the two local components. Ordinary induction used later for subfields takes the direct sum over completions. The contribution of $V$ has the actual Rankin equations by \S8.3(a) and the strong square. The remaining determinant line times $W$ has the Brauer equation. Division of functional equations, with the same operations on the dual, proves the required reflection with the product of the prescribed local epsilon factors. Twisting by sign treats $W\epsilon$. For subfields and arbitrary relative finite twists use induction to $F$. The product of the local induction constants for the trace character is one, by comparison with the induced trivial representation and the zeta equations. In particular at the five-normalizer field one now has the equality of completed equations in degree two, not just an identity near one.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) Units and an open strip.}
+
+The determinant-one quadratic descent $B$ of the projective fourth power of \S8.3(a) above is unique by odd rank, and self-dual by that uniqueness. It is tempered by change to $D$. At good powers of even permutations it matches $W$. For odd permutations its reciprocal determinant-one roots have the prescribed squares. At a transposition the entries are signs, at a four-cycle there are three signs and $i,-i$, and at order six there is a one and two reciprocal pairs each summing to one or minus one. Thus with $a$ the candidate trace and $r$ that of $W$, in the order just given the possibilities for
+
+\[
+(a^2-a)-(r^2-r)
+\]
+are respectively $\{0,12,20\}$, $\{0,4\}$, $\{0,2,6\}$. The spurious root $a=1-r$ of $a^2-a=r^2-r$ does not occur in any of the three lists. Indeed at a transposition $a$ is odd whereas $1-r=0$. At a four-cycle $a$ is odd whereas $1-r=2$. In order six the possible sums are $-1,1,3$, excluding zero. Thus zero difference forces $a=r$ and then the listed spectra agree. Every even power on the odd coset is already on the alternating subgroup. Every odd power there stays in one of the three odd classes, so the same nonnegativity applies to every power. This is the logarithmic comparison of $B\times B$ and $B\epsilon$ against $W\otimes W$ and $W\epsilon$, outside a finite deletion. The quotient is regular and nonzero at one by the endomorphism pole counts and nonvanishing there. Nonnegativity at all powers and Landau's theorem on positive series give $\sum_{v\ {\mathrm{wrong}}} q_v^{-\beta}<\infty$ for some $1/2<\beta<1$. Indeed the logarithm is analytic near one and the real abscissa of a nonnegative series, if finite, is singular. The sign twist costs the identical set.
+
+Pairing the missed five with the tempered square differs from the actual Rankin product by an absolutely locally convergent Euler correction on that half-plane, with the finite omissions regular and nonzero there by temperedness. The two ranks are different. For the other finite types no translated dual pole is possible either, since the square has distinct angular exponents on the complex Weil group and the finite types have only one, even after a common scalar translation. Thus all relative products are units on the right exterior and holomorphic on the common open half-plane. The equation gives the other exterior. One can use the same exponent after a tower by pulling up the original sparse set and using the actual cyclic change of the candidate. Both finite changes and full restriction of the finite types preserve the needed local comparisons.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(d) Growth input and limit.}
+
+The equations above use no growth estimate for a general Asai quotient. In particular the proof for the five gives meromorphy without an order bound. No bound in vertical strips of a quotient is inferred from such bounds for its numerator and denominator. We have not used any Asai growth assertion here.
+
+
+\needspace{4\baselineskip}
+\subsection{Unrestricted real and CM factors over a real base}\label{subsec:8.4}
+\begin{theorem}
+Let $F$ be totally real, $K/F$ an $S_5$ extension with all real conjugations double transpositions, and $R/F$ any finite totally real or CM Galois extension. Take \textbf{any} non-CM elliptic curve $A/F$. Let $T/F$ be a tower of cyclic extensions, possibly trivial. For \textbf{every} intermediate field $T\subseteq E\subseteq TKR$, every finite representation $\tau$ through $TKR/E$ and every unitary Hecke character $\chi$ of $T$, the prescribed product
+\begin{equation}\label{eq:8.7}\tag{8.7}
+\Lambda_E(s,\operatorname{Sym}^2 A_E\otimes\tau\otimes\chi_E)
+\end{equation}
+\end{theorem}
+in unitary normalization is single-valued meromorphic on the plane. It has the exact completed equation and is a unit on both closed exteriors. It admits a factorization as an integral quotient of products holomorphic for $\Re s>\beta$ for one $\beta<1$ for fixed $A,K,R$, independently of $T,E,\tau,\chi$. No solvability or disjointness condition on $R$, no elliptic modularity assumption and no excluded $j$-invariants occur.
+
+For every positive symmetric degree the same common right half-plane \textbf{meromorphy} and right exterior units hold. The whole-plane equation and continuation hold in every positive degree when the terms of the finite induction described below avoid the five at every symmetric image. In particular $D\subseteq T$ suffices, where $D=K^{A_5}$ is the sign field. The conclusion for unrestricted finite twists on the whole plane in (8.7) is specific to symmetric degree two. No cancellation of possible poles in the open strip is assumed.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(a) The auxiliary field.}
+
+Let $R_0=R$ in the real case and $R_0=R^+$ otherwise. Apply simultaneous potential automorphy (Barnet-Lamb--Gee--Geraghty--Taylor, Theorem 5.4.1) to the elliptic system restricted to $R_0$, with lower field $F$ and avoidance field $KR$ over $R_0$. This supplies $B$ totally real, Galois over $F$, containing $R_0$ and disjoint from $KR$ over $R_0$. The elliptic first cohomology system is regular, weakly compatible, symplectically polarized with totally odd multiplier and irreducible on every open subgroup by Serre. On $B$ comparison of good binary polynomials gives a non-CM Hilbert cusp, and Newton--Thorne, Theorem A, gives its cuspidal symmetric powers. The local identifications are detailed below. Put $C=BR$. The extension $C/B$ is at most quadratic, so we have the true powers on $C$ by cyclic change.
+
+Every subfield of $C$ is totally real or CM. Indeed a CM Galois overfield over the rationals exists by taking composita of normal closures and, if necessary, an imaginary quadratic. Its central conjugation gives the assertion. In particular
+
+\[
+K\cap C=F\quad\text{or}\quad D .
+\]
+The only other normal possibility is $K$, impossible since its conjugation is neither trivial nor central. Thus $\operatorname{Gal}(KC/C)=A_5$ if the intersection is $D$, and $S_5$ otherwise. The perfect subgroup $P=A_5$ fixing $C$ in either case is contained in every subnormal subgroup of $\operatorname{Gal}(KC/F)$ reached by cyclic steps. Indeed a map to a cyclic quotient kills a perfect subgroup, and one can iterate. Restriction embeds $\Gamma=\operatorname{Gal}(TKC/T)$ in this group by just such steps, since a cyclic extension remains cyclic or trivial upon scalar extension. Hence $P\le\Gamma$. The kernel of restriction from $\Gamma$ to $C$ is either this $P$ or $S_5$.
+
+For each solvable $J\le\operatorname{Gal}(C/F)$ we need the true systems on $C^J$. Descend from $C$ to $C^J$ by cyclic prime steps inside $J$. At a step invariance follows from the good lists of the actual restricted Galois system. Any cyclic descent is regular with the arithmetic shift $t=-m/2$ read on the complex Weil groups, since the elliptic exponents form the full regular list in symmetric degree $m$. In rank $a=m+1$ the regular algebraic twist has exponent $t+(a-1)/2$. Use Harris--Lan--Taylor--Thorne, Theorem A, with the local shift $(1-a)/2$, or Scholze, Corollary V.4.2 in the $L$-algebraic convention. Its attachment agrees upstairs with the prescribed symmetric Galois system by Chebotarev and semisimplicity. Since the derived binary image contains $\mathrm{SL}_2$, all symmetric powers remain irreducible over finite extensions. Schur gives only a character of the cyclic quotient to correct downstairs. This proves all good lists.
+
+At each finite place choose the coefficient characteristic different from the residue characteristic and use \cite[Theorem 1, p. 2]{Va}. For the starting binary compare to the elliptic system, whose local data are tempered after normalization by the potential good and Tate-curve descriptions. The automorphic binary is tempered by applying the strict generic bound to every true symmetric power on the initial totally real field. A nonzero center would give arbitrarily large centers. At each descent temperedness follows from restriction. In a tempered Weil support the largest remaining exponent detects the longest strings with their unitary types and multiplicities. Remove them and iterate to recover all monodromy. At infinity the complex restrictions and determinant fix the real signs because at most one real line is possible by regularity. This verifies the full comparison, including the initial one. The same systems on $TC^J$ now come by cyclic steps. A first loss of cuspidality would yield a nontrivial self twist through a prime step, impossible by strong irreducibility on the open kernel.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) Getting integral coefficients without a disjointness assumption.}
+
+Induce $\tau$ to $\operatorname{Gal}(TKR/T)$ and inflate to $\Gamma$. Denote the result by $V_0$. Put $J_*=\operatorname{im}(\Gamma\to\operatorname{Gal}(C/F))$. Apply integral Brauer induction to \textbf{the unit character} of $J_*$. Inflate, tensor by $V_0$ and project. We require only fields $Y=TC^J$ with $J$ elementary in $J_*$, and the restriction of $V_0$ to the corresponding preimage $\Delta$ multiplied by the inflated inducing line. Every such $J$ is nilpotent, and $\Delta$ contains $P$. The image $Q$ of $\Delta$ on $K$ is $A_5$ or $S_5$.
+
+Consider a single irreducible of $\Delta$. If its $P$-type is invariant, this type extends from $P$ through $Q$. Indeed for $Q=S_5$ the invariant types are exactly the trivial, four and five. The others are the two exchanged threes. For $Q=A_5$ the extension is immediate. Remove the extended factor by taking its multiplicity space. This leaves an ordinary irreducible of $\Delta/P$. This quotient embeds into
+
+\[
+J\times C_2
+\]
+by restriction to $C$ and the permutation sign, since an element trivial on both belongs to $P$. It is therefore nilpotent. In the exchanged case use the inertia group $\Delta^+=\ker(\epsilon|_\Delta)$, a quadratic step. The three extends there and the identical multiplicity argument works with a subgroup of the same nilpotent group. Induce back. This argument also covers a common sign already present in $C$, with no claim that the two full Galois groups form a direct product.
+
+Every irreducible of a finite nilpotent group is induced from a line on a subnormal subgroup. For example in a primitive faithful representation all abelian normal subgroups would be central by taking weights. In a nonabelian nilpotent group the preimage of a central cyclic subgroup of prime order modulo the center contradicts this. Induct on the degree of imprimitivity using subnormality of every subgroup. Consequently all the finite terms reduce by \textbf{positive} induction in this step to lines times one ordinary type on the $K$ side, over fields $Z/Y$ reached by cyclic steps. The signed integral coefficients occur in the preceding Brauer resolution. Thus the tests on each $Z$ are against native lines there, including the pullback of $\chi$.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) Verification of the two finite inputs over $Z$.}
+
+Let $U=C^J$. If the image over $U$ is symmetric and $U$ totally real, apply \S\S8.1--8.3 over $U$ to $KU/U$, using the original real conjugations. If $U$ is CM, first work over $U^+$, since the image there contains the full image over $U$. Change the strong four and the two threes over the sign field by the quadratic step to $U$. The finite matching of these inputs persists along the tower to $Z$. All infinite primes split in the sign extension there. If the final image is still symmetric, the comparison of \S8.2 and (8.6) applies with this new base and the genuine binary of \S8.4(a). It used total reality only to obtain the small strong matches. The same argument gives the open strip for all degrees by \S8.3(c).
+
+If the image over $U$ is alternating, $D\subset U$. Its real part also contains $D$. Over this totally real start the two odd projective binary lifts supply the threes and the projective fourth of \S8.3(a), and their product the four. Use quadratic change to $U$ if needed and cyclic change to $Z$. If the image first drops from symmetric to alternating along the tower, adjoin $D$ at its start. The field $Z$ is still reached by cyclic steps from $UD$, by intersecting each step with the larger base or taking successive composita. Hence when the image at $Z$ is alternating all the tests against true finite types are ordinary Rankin products in every positive degree.
+
+This gives the promised explicit condition beyond degree two. In the integral resolution it suffices that every term reaching a symmetric image have type different from either five. In particular $D\subset T$ suffices. In degree two there is no such restriction. For every term without the five the pair has no translated dual pole by the distinct angular exponents of the symmetric side and the common angular type on the finite side. The native line does not spoil this comparison.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(d) Uniformity.}
+
+There are only finitely many fields $C^J$ for the one choice of $C$, independently of $T$. For each required symmetric start (using the real part if necessary), the positive comparison of \S8.3 supplies its exceptional set and an exponent less than one. At a later tower prime one takes the power of the original list, so a discrepancy can occur only above the old exceptions. For any fixed tower the sum of inverse norms at that exponent increases by at most its degree. The exponent itself does not change. Take the maximum of the finitely many initial exponents and any fixed number strictly between one half and one. All local corrections in that half-plane are units. A signed integral resolution gives meromorphic continuation on this half-plane. The right exterior is free of divisors by the Rankin nonvanishing and pole exclusions on every factor. Division can introduce poles inside the critical strip. For degree two the exact equation gives units also on the left exterior.
+
+With a positive resolution the open half-plane is itself free of poles. For example, if all the initial cusps are already genuine on the ground field and the remaining multiplicity group is nilpotent, one can use the inertia and line induction argument directly without the signed Brauer step.
+
+
+\needspace{4\baselineskip}
+\subsection{Mixed layers above the real or CM factor}\label{subsec:8.5}
+\begin{theorem}
+Keep the elliptic curve $A/F$, symmetric extension $K/F$ and real or CM extension $R/F$ of \S8.4. Let $M/F$ be any finite Galois extension containing $R$ with $N=\operatorname{Gal}(M/R)$ solvable. On a series from $1$ to $N$ normal in $\operatorname{Gal}(M/F)$ with elementary abelian factors, suppose the following for the action on each factor of characteristic $p$.
+\end{theorem}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item If $p=2$, every three-element acts with cube one and every primary element at a prime greater than three acts trivially.
+\item If $p=3$, every two-element acts with square one and every primary element at a prime greater than three acts trivially.
+\item If $p>3$, every primary element at a prime other than $p$ acts trivially.
+\end{itemize}
+One may take a chief series. There is no restriction on the action of the characteristic prime in any row. No restriction on the orders of elements in the real quotient is made beyond their action on these layers. In particular a nontrivial involution on a ternary layer is allowed. Nonabelian exponent-three action on a binary layer is also allowed.
+
+For every cyclic tower $T/F$, every $E$ between $T$ and $TKM$, every representation through $TKM/E$ and every line from $T$, the symmetric-square product (8.7), with $M$ in place of $R$, is meromorphic on the plane with the prescribed functional equation and units on both closed exteriors. The result includes every occurrence of the alternating five. No modularity hypothesis on $A$ or real zero hypothesis is imposed. The mixed extension can be ramified at any residue characteristic. The proof does not assert that all required finite types are automorphic on the initial field.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(a) Transfer on the elementary fields.}
+
+We need a group observation. Let $W/Y$ be Galois, group $NJ$ with $N$ solvable normal, $J$ nilpotent, and the indicated layer conditions. Suppose a binary cusp on $Y$ has a genuine cyclic-tower change to $W$ remaining cuspidal. The group $NJ$ is solvable. Then the prescribed restriction to $W^J$ has a genuine cuspidal realization.
+
+Here are the details. For consecutive terms $N_{i-1}<N_i$ the change from the field of $N_iJ$ to that of $N_{i-1}J$ first uses the quotient by $N_{i-1}$. In this quotient divide the elementary translation group by its intersection with the image of $J$. That intersection is normal, being centralized by the translations and normalized by the stabilizer. The resulting group is split with complement an image of $J$. A composition series of the remaining translation module gives steps whose effective closure groups are $V\rtimes D$, with $V$ simple, $D$ the image of $J$ acting faithfully, and the target the fixed field of $D$. Indeed one takes the stabilizer times successive submodules and removes the action kernel on each quotient. Earlier modules need not split.
+
+A normal $p$-subgroup acts trivially on a simple module in characteristic $p$, by the nonzero fixed space. The nilpotent complement therefore has trivial $p$-part. Primary elements of its image lift to primary elements by taking the indicated primary part of any lift. Above characteristic three the complement is consequently trivial. In characteristic three it is an elementary abelian two-group, so a faithful simple module has dimension one by simultaneous diagonalization. The resulting field step is cubic, allowing the nonnormal case. In characteristic two the complement is a three-group of exponent dividing three. The supplied conditions also pass to subgroups on the same translation group and to module subquotients.
+
+For the binary layer we recall the descent argument for this last three-group $D$. A cyclic nontrivial faithful irreducible action has translation plane of order four, giving the alternating quartic of \S8.5(b). To treat all groups with normal elementary binary translations and exponent-three quotient, induct on group order, first factoring the target inclusion into primitive steps. Proper sections are covered by induction since the group property passes to sections. In a faithful noncyclic primitive case the translations are the minimal normal regular subgroup, since the image of a normal two-group acting on a simple binary module is trivial. For noncyclic $D$, genuine restrictions over the fixed fields of every proper $D_1<D$ are already available. Change first to the field fixed by $V D_1$ by cyclic steps in the three-group and then use induction. Choose an index-three normal subgroup of $D$. Its fixed-field cusp is invariant by the prescribed good lists. Descend it with prescribed determinant. The ambiguity is killed uniquely by the determinant since squaring is bijective on cubic characters. For each cyclic subgroup of $D$ the two restrictions agree on the top and differ by a character of the cyclic subgroup, by the cuspidal fibre theorem. Equal determinants force equality. Each local Weil element maps into such a cyclic subgroup. With a compatible prolongation the local restriction contains that element, and retains the whole auxiliary special linear group. Thus character comparison gives the full local parameter. Cuspidality on all the steps follows from the change to the common top. This proves the group observation.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) Low inputs used in the observation.}
+
+For a cubic step use the binary converse and cubic induction of a line as in \S8.2(d). For the alternating quartic we give the proof here to specify the input without a new transfer hypothesis.
+
+In a Galois closure of group $A_4$ let $V$ be the normal Klein group, $P$ its cyclic complement, and $B$ the ground. Induce a unitary line of the $P$-field to get a four-dimensional Weil parameter. On the closure field the four weights are either distinct or all equal by primitivity. In the equal case the common invariant line extends over the Klein group if the scalar commutator is trivial. In general the finite projective multiplicity representation of $A_4$ lifts through a finite central extension by determinant-one representatives. Irreducible projective types have dimensions at most three. For trivial Klein commutator use ordinary types, since the commutator kills the obstruction on the Klein and the three-Sylow is cyclic, so the class dies by coprime restriction and transfer. For nontrivial commutator the Klein matrices generate a two by two algebra. An automorphism from the three-cycle is implemented by a matrix normalized to have cube one. The remaining action on the multiplicity space is cyclic projectively and has invariant lines. This gives binary types. The actual Weil types are thus lines, solvable projective binaries or cubic inductions of lines from the Klein preimage. A binary is a scalar character times a finite solvable lift by Tate, and has strong matching by Langlands--Tunnell and the character converse of \S8.3(a). This realizes the four in the equal case.
+
+For distinct weights use regularity of the Klein action to realize the restriction to its fixed field by two cyclic inductions. This is a cusp by the disjoint weights. It descends through the cubic with uniquely prescribed determinant. In the exterior square, opposite edges of the four letters give three planes over the cubic. Each is induced from a line over a quadratic or splits there by the corresponding orbit calculation. The three planes have disjoint weight sets since edges in different planes share a vertex. They are cyclically permuted, so their isobaric sum has just one descent by cuspidal fibres and cyclic induction. Kim's exterior square with the local theorem of Henniart therefore agrees with the prescribed exterior square. On a Weil element mapping outside the Klein, the prescribed four entries are $a,b,b\omega,b\omega^2$ with $\omega$ a primitive third root. Cubes, determinant and all pair products are now known. If the two cubes differ, the three mixed pair products determine distinct entries in the triple and the determinant fixes the remaining entry. If they coincide, divide by $a$. Four exponents modulo three have sum zero, each pair sum occurs twice. The multiplicity patterns four equal, three equal, or two equal pairs are impossible by the sum and pair counts. The pattern $2,1,1$ forces the repeated residue zero. This proves the parameter identity, including monodromy which vanishes by restriction.
+
+Finally the binary restriction to the quartic has all character tests by Rankin pairing downstairs with this four. The distinct-weight case has no pole by ranks. In the equal case a pole would require the original cusp to be a twist of a binary constituent scalar on the top, inconsistent with the assumed top cuspidality. Thus the binary converse gives the change. These low steps use the published cyclic transfers of Arthur--Clozel and local Shintani compatibility, Jacquet--Langlands, Cogdell--Piatetski-Shapiro and the published low lifts used above.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) The symmetric factor after the mixed steps.}
+
+Adjoin the sign field $D$ of $K$ to $R$ and $M$ if necessary. This does not change $KM$ or the claimed data. Intersection with the smaller normal kernel and restriction through the projection preserve the layer tests. Choose $B$ as in \S8.4 over the real part of this enlarged $R$, using $KM$ as avoidance field, and put $C=BR$, $Z=BM$. Then $C$ is totally real or CM with genuine symmetric powers. The kernel $N_0=\operatorname{Gal}(Z/C)$ embeds in $N$, with the inherited series. Since $K\cap C=D$ and $Z/C$ is solvable, $K\cap Z=D$. Indeed a larger intersection would contain $K$ by normality, forcing the simple nonabelian $A_5$ to be a quotient of the solvable group. As in \S8.4, the group $\Gamma$ of $TKZ/T$ contains the perfect subgroup fixing $TZ$. This subgroup is the full $A_5$.
+
+Apply the unit-character Brauer resolution of \S8.4 on the image of $\Gamma$ in $\operatorname{Gal}(Z/F)$. Fix any elementary subgroup $J$ occurring there and set
+
+\[
+X=Z^{N_0J},\qquad Y=Z^J .
+\]
+The field $X$ is the fixed field in $C$ of the image of $J$ there. The actual elliptic binary on $X$ was obtained by corrected descent in \S8.4(a). It stays cuspidal over $Z$ by open image. Apply \S8.5(a) to obtain it on $Y$.
+
+We need the finite binary lifts \textbf{over $YD$}, not on $Y$ if the permutation image is symmetric. The group on $K$ over $XD$ is $A_5$. Start at the real part of $XD$, which still contains $D$. The projective action has image $A_5$ there and every real conjugation is a double transposition. Thus both binary lifts have strong matches by the weight-one and binary converse argument of \S8.3. Pass quadratically or trivially to $XD$. Their changes to $Z$ remain cuspidal since the projective image over $Z$ is still $A_5$. Now apply \S8.5(a) over $XD$. In fact the relevant group is $N_0J^+$, where $J^+$ is the kernel of the permutation sign in $J$, and $YD=Z^{J^+}$. This gives the two genuine finite binary matches on $YD$. If $D\subset Y$ this has already supplied the alternating inputs on $Y$.
+
+If $D\not\subset Y$, the standard four over $Y$ is realized by the Asai and local comparison of \S8.3(a) from the binary on $YD$. The proof there uses total reality only to obtain that binary. The infinite places of $Y$ split in $YD$, since $D/F$ is totally real. The two threes over $YD$ are now available as adjoints. The alternating five is the projective fourth power $\operatorname{Sym}^4 S\otimes(\det S)^{-2}$ of either finite lift $S$ there. All identifications persist under the tower from $Y$ to $TY$ and the subsequent cyclic changes of \S8.4(b). Restriction gives either the full symmetric image or the alternating one, since the perfect subgroup persists.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(d) Projection.}
+
+Remove the finite multiplicity space as in \S8.4(b). The quotient on a preimage of $J$ by the perfect subgroup is now exactly $J$. Its subgroups are nilpotent. Hence positive line induction and the possible sign quadratic reduce every term to the actual small matches or to (8.6) over a tower of the corresponding $Y$. The elliptic binary is genuine there, with the actual parameter, so its symmetric square is genuine by the binary tensor and adjoint transfer. Its irreducibility follows by the open binary image and the good polynomials. At infinity it has distinct angular exponents. This verifies every hypothesis of the degree-two comparison and the exterior argument, including over mixed fields. Projection gives precisely the asserted product over $E$. No restriction on a native line of $T$ has entered. The signed resolution still permits poles inside the critical strip.
+
+The two- and three-element tests here concern the acting groups on the successive simple sections. An arbitrary two-group may act on a ternary layer through an elementary abelian quotient. On a binary layer an exponent-three group can act irreducibly and nonabelianly. The proof needs binary changes only, avoiding a putative arbitrary-rank transfer across an alternating quartic.
+
+
+\needspace{4\baselineskip}
+\subsection{Five-letter coefficients over a CM base}\label{subsec:8.6}
+\begin{theorem}
+Take any CM field $F$, any non-CM elliptic curve $A/F$ and any CM finite Galois extension $R/F$. Let $K_0/F^+$ have group $A_5$ or $S_5$, with every real conjugation a double transposition, and put $K=K_0F$. No modularity or descent of $A$ is assumed. Let $T/F$ be a cyclic tower, $T\subseteq E\subseteq TKR$, $\tau$ any representation through $TKR/E$ and $\chi$ any unitary Hecke character of $T$. Use the prescribed all-place product
+\begin{equation}\label{eq:8.8}\tag{8.8}
+\Lambda_E(s,\operatorname{Sym}^m A_E\otimes\tau\otimes\chi_E),
+                                 \qquad m>0 .
+\end{equation}
+\end{theorem}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item In the alternating case it has meromorphic continuation of finite order on the plane, the exact completed equation, and no zeros or poles on either closed exterior.
+\item In the symmetric case the same meromorphy, without an order bound for the five, equation and exterior units hold for \textbf{every twist in degree two}, including the missing five, using the Asai comparison of \S\S8.1--8.3. The additional finite-order issue for that comparison remains as in \S8.3(d). All positive degrees have the first conclusion if the sign field lies in $T$, or if the induced finite character over $T$ avoids the five upon restriction to the perfect group. For unrestricted twists and each positive $m$, the product is meromorphic for $\Re s>\beta_m$ with some $\beta_m<1$ and a unit on $\Re s\ge1$. One may choose this exponent independently of $T,E,\tau,\chi$ at that degree. The proof gives no uniformity in $m$.
+\item Hence on \textbf{every such $E$}, in every class of $TKR/E$, the signed normalized trace has the Sato--Tate law. Vanishing of each nonconstant moment also holds with the factor $\chi_E$. No Deuring sign ambiguity, real-zero exclusion or exceptional list of curves enters. The claim with the five-letter factor active is a single-curve law. The full pair law of \S2.7 is available independently when only the CM factor and towers are used.
+\end{enumerate}
+In particular the degree-six field over $F$ cut out by a five-Sylow normalizer in the symmetric case has its actual symmetric-square equation with no missing local factors. The finite group can be pulled from $F^+$ while the elliptic curve is genuinely over $F$.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(a) The real field for the finite factor.}
+
+In the symmetric case let $D_0$ be the sign field and enlarge $R$ to contain $D=D_0F$ by taking the compositum. This leaves $TKR$ unchanged. In the alternating case use $D_0=F^+$ and $D=F$. The real quadratic $D_0$ in the former case does not lie in $F$. Thus $K/F$ has the original group. Apply \S2.5 to $R/F$ and this degree, including degree one in the same selection whenever needed, with avoidance $KR/R$. Write $B$ for the resulting CM field, Galois over $F$.
+
+We have $K_0\cap B=D_0$. Indeed every subfield of a CM field is totally real or CM, with conjugation either trivial or central and independent of the embedding. Any such subfield of $K_0$ is fixed by the products of two real conjugations at a given real place and its different prolongations. These products generate $A_5$ because the conjugates of a noncentral double transposition are distinct, their pairwise products form a normal generating set inside $A_5$, and $A_5$ is simple. The same argument shows $K\cap B=D$ by considering the image of $\operatorname{Gal}(K_0 B/B)$ in the group of $K_0/F^+$. It is exactly $A_5$. No disjointness of the sign portion from the initial $R$ was used.
+
+Let $X$ be any intermediate of $B/F$. Its real part $X^+$ contains $F^+$, and $X=X^+ F$. If the image on $K_0$ over $X$ is alternating in the symmetric case, then $D_0\subset X^+$, and conversely. Otherwise it is symmetric already over $X^+$. In either case the image contains $A_5$. All the required real conjugations on $X^+$ are the original double transpositions. Thus the finite constructions can start over $X^+$ (or its sign field) and pass quadratically to $X$. In particular we have the two threes and the projective fourth power of \S8.3(a) on the alternating side, the standard four on the symmetric side and the quadratic induction of a three there. The real input to this paragraph consists exclusively of finite-weight-one binary lifts, as in \S8.3(a). \textbf{No symmetric power of the elliptic curve is required on $X^+$.}
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) Projection.}
+
+Write $\Gamma=\operatorname{Gal}(TKB/T)$. Restriction embeds it in the original group over $F$. Its successive images through the tower contain the subgroup $P$ fixing $B$, which is perfect and isomorphic to $A_5$. The quotient by $P$ is the image on $B$. This holds after every tower step since a map to a cyclic quotient kills $P$. First induce $\tau$ to $T$ and inflate it to $\Gamma$. Resolve the unit of $\Gamma/P$ by integral Brauer induction from lines of elementary subgroups $J$. The corresponding fields are $TX$ with $X=B^J$. They carry the genuine tempered elliptic symmetric cusps by \S2.5, simultaneously with degree one when needed. For degree two one can simply use the symmetric-square transfer from the genuine binary on $TX$.
+
+For each preimage $\Delta$ of $J$, take a $P$-type. If invariant, it extends through the permutation image, by the ordinary character list. Removing the extended factor leaves an ordinary representation of $J$. For the exchanged threes, first use the inertia group of index two and apply the same argument there. Nilpotence now gives induction from lines on subnormal subgroups of this multiplicity group, exactly as in \S8.4(b). All inducing fields $Z$ are reached from $TX$ by cyclic steps. The Hecke character in a term may be any of the resulting native lines on $Z$, since the lower line has been pulled there.
+
+The alternating finite matches on these fields are actual cyclic changes of the matches from \S8.6(a). In the symmetric case the sign quadratic extension of $Z$ is split at all infinite places, indeed all are complex. Its alternating three is a genuine strong match over the sign field and the four is a genuine match over $Z$. All requirements of \S8.2 are therefore satisfied for the genuine binary over $Z$ and this three. The proof of (8.6) gives both five products in degree two, with an arbitrary line on $Z$. It works with a binary whose highest and lowest infinity characters come from $H^1$ of the elliptic curve on $F$, since it uses only its actual cyclic changes, its symmetric square and its changes through cubic steps. All other positive-degree tests not involving a five are ordinary Rankin products. No translated pole is possible because the symmetric exponents (2.6) are distinct and the finite angular type has only one value up to a common line. Projection gives the asserted equations and the units.
+
+If the induced character avoids the alternating five at $T$, its restriction to every preimage just used still does so, since the same $P$ is retained. If the permutation image at $T$ is alternating one uses all alternating types outright. These are sufficient conditions, not obstructions to other methods of continuation.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) Dependence of the strip and the prime result.}
+
+For each of the finitely many $X^+$ in \S8.6(a) with symmetric image use the positive comparison in \S8.3(c). Change the candidate to the corresponding $Z$ by the quadratic and cyclic steps. An exceptional list can occur only above an original exceptional prime, apart from finite deletions. For fixed $Z$ the inverse norm sum at the same exponent increases by at most the extension degree. All actual and prescribed parameters are tempered. At this fixed degree a common exponent $\beta_m<1$ works by the maximum over the finitely many $X^+$. Division by a factor with no zeros on the right exterior preserves units there, whereas it need not preserve holomorphy throughout the open half-plane. The dependence of $B$ and hence of those real fields on $m$ prevents an inference of a common width for all powers.
+
+For each degree apply the prime argument of \S2.7(d) to (8.8) with the character of any relative class, using finite linear expansion of the indicator. The phase of a native lower line is harmless. The degree-zero mass of each class is the usual Chebotarev density. This proves the signed law by polynomial approximation independently of all the finite choices at larger degrees. In a two-curve problem multiplying by a finite four or five would introduce a \textbf{third} Rankin factor. The preceding proof does not assume that transfer.
+
+
+\needspace{4\baselineskip}
+\subsection{A binary on the sign field}\label{subsec:8.7}
+\begin{theorem}
+In the ordinary symmetric situation of \S8.3, replace the binary on the lower field by an arbitrary tempered unitary cuspidal binary $\lambda$ on the sign quadratic $D/F$. Put $T=\operatorname{As}^+_{D/F}\lambda$ with the positive swap. For the five $W$, its sign twist, and in fact every representation $\tau$ through $K/E$ on every intermediate $E$ of $K/F$, and every unitary Hecke line $\chi$ of $F$, the product
+\begin{equation}\label{eq:8.9}\tag{8.9}
+\Lambda_E(s,T|_E\otimes\tau\otimes\chi_E)
+\end{equation}
+is meromorphic on the plane with the prescribed complete functional equation. No binary antecedent over $F$ is required. For an elliptic curve over $D$ with a genuine binary and geometrically nonisogenous to its conjugate, there are units on both closed exteriors and holomorphy on a right half-plane $\Re s>\beta$ with $\beta<1$. The same holds for either five alone for an arbitrary tempered $\lambda$. No entireness on division is asserted. The proof also works on bases of \S8.6 where the sign field stays quadratic and the finite inputs have been supplied.
+\end{theorem}
+\needspace{3\baselineskip}
+\noindent \textbf{(a) A full local observation.}
+
+For quadratic $D/F$ and a binary $\lambda$ form $I=\operatorname{AI}_{D/F}\lambda$. As a parameter identity
+
+\begin{equation}\label{eq:8.10}\tag{8.10}
+\bigwedge^2 I =
+          \operatorname{Ind}_{D/F}(\det\lambda)
+              +\epsilon\operatorname{As}^+_{D/F}(\lambda),
+\end{equation}
+where $\epsilon$ is quadratic. Indeed there are two squares of individual summands in the sense of exterior powers, and a cross tensor. Interchanging the two slots in the latter produces a minus when reordering the exterior product. This agrees with the exterior definition in Ramakrishnan \cite[equation 3.17]{Ram02}. At a split place take the usual tensor. The decomposition is equivariant for the diagonal auxiliary special linear group, so keeps monodromy.
+
+For a cusp not invariant under the other embedding, $I$ is cuspidal. Use strong cyclic induction as proved in \S2.2 by inducing the strong restriction identity back and cancelling two copies. The exterior square of $I$ is isobaric with (8.10) at \textbf{all} places by Kim, Theorem 5.3.1 and Henniart \cite{Hen}. On the right, cyclic induction of the determinant is actual and the Asai weak transfer is isobaric by Ramakrishnan \cite[Theorem D(a)]{Ram02}, with the indicated sign correction in the chosen convention. Strong multiplicity one identifies the two sums. Cancel the induced determinant in the semisimple parameter ring locally. This upgrades the Asai match to the entire parameter. In particular the argument does not mistake preservation of untwisted standard factors alone for equality of Weil types.
+
+If $\lambda$ is invariant, it descends to a binary over $F$ by cyclic descent. The positive tensor induction is the symmetric square plus the determinant twisted by sign. For a split binary on $D$ expand (8.5) with two lines. These give the same strong assertion, as does the split quadratic algebra using the binary tensor theorem. We use the all-place binary tensor in the form of Kim, Proposition 5.1.5. Temperedness makes all the isobaric decompositions unitary. It also follows from the upper good lists and the ordinary classification of isobaric sums.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) The replacement argument over the sign field.}
+
+In \S8.2 replace $\pi_D$ everywhere by $\lambda$. The prescription on each side of (8.4) is genuinely available over $D$ by the binary by ternary theorem, the binary tensor and cyclic induction. At every nonsplit omitted place the same $\lambda$ occurs on both sides, so the full local comparison of \S8.2(c) is unchanged. The only issue is realizing the individual auxiliary equations over $F$.
+
+In (8.5) every cross pair is still an ordinary Rankin product over $D$. A line term uses \S8.7(a) above. An induced monomial term of degree two or three now has the Asai parameter $T$ times an induced sum of lines from the same orbit fields as in \S8.2(d). Let $Z$ be one such orbit field. It has a chain from $F$ with step degrees two or three. If $ZD/Z$ is quadratic, the parameter $T|_Z$ is the tensor induction of $\lambda|_{ZD}$, by restriction of the two-slot model. Each base-extended quadratic or cubic step for $\lambda$ is available by the binary converse and cubic line argument of \S8.2(d), keeping all components in case of splitting. Apply \S8.7(a) over $Z$ to this actual binary or binary sum. If $D\subset Z$, use the ordinary tensor of the two genuine binary restrictions there. To obtain these, take the chains from $D$ by adjoining $D$ along the original chain and following the chosen components. Thus the proof needs no base change theorem for arbitrary rank-four cusps over nonnormal cubic fields.
+
+This proves the whole-plane equation for the numerator of (8.2) for native $\lambda$. Its parameter is $T(V+W)\chi$. The standard four $V$ and $T$ have the actual parameters, so the $T V$ term has its full Rankin equation. Division proves (8.9) for the missing five and twisting gives the other. Every other type uses an ordinary Rankin product by \S8.3(a). Projection gives the intermediate assertions.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) Exterior units.}
+
+For the five compare with the tempered quadratic descent of rank five in \S8.3(c). The rank-four input has no constituent of rank five. Thus the Rankin comparison has no poles, and the exceptional correction is a unit on the indicated half-plane by boundedness at all powers. For the remaining types in the elliptic case, irreducibility of the tensor of the two independent binary systems on $D$ follows by the product Lie algebra argument in \S2.7. This makes the rank-four isobaric sum cuspidal, for instance by comparing the pole order of the endomorphism product after restriction to $D$, using the adjoints and their inequivalence. No finite type can be its translated dual since its infinity has more than one angular index. The line and six cases are also immediate from ranks. This gives the right assertions and reflection gives the other exterior. For arbitrary native binary data possible poles against the smaller types were not excluded.
+
+Over a real quadratic sign field every non-CM elliptic curve has the binary input by Freitas--Le Hung--Siksek \cite[Theorem 1]{FLHS} and the local comparison of \S8.3 for the analytic argument, using the actual elliptic support and the half-integrality proof of \S2.5(c) for the initial binary. In particular one need not assume an isogeny to the conjugate or descent to the rationals.
+
+
+\needspace{4\baselineskip}
+\subsection{Paired and exchanged binary products}\label{subsec:8.8}
+\begin{theorem}
+Let $F$ be CM, $K=FK_0$ as in \S8.6, $R/F$ an arbitrary CM Galois field, $T/F$ a cyclic tower and $T\subseteq E\subseteq TKR$. Allow every twist through $TKR/E$ times every unitary Hecke character from $T$. No modularity or disjointness hypothesis on the elliptic curves or auxiliary fields is made.
+\end{theorem}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item In the alternating case take any two geometrically nonisogenous non-CM elliptic curves over $F$. Their product in degrees $(1,1)$ with the stated twists over $E$ has finite-order meromorphy, the full functional equation and both exterior unit assertions. This includes the alternating five, with no component restrictions.
+\item In the symmetric case let $D/F$ be the sign quadratic. Let $A$ be any non-CM elliptic curve \textbf{over $D$}, geometrically nonisogenous to its conjugate. Its rank-four tensor induction from $D$ to $F$ with the indicated twists over $E$ has whole-plane meromorphy, the full equation and exterior units. In particular $A$ need not be the restriction of a curve over $F$. Use the comparison in \S8.2 for the symmetric five, with the same separate growth issue as in \S8.3.
+\end{itemize}
+The rank-four normalization is the tensor induction of the local unitary binary pair, using the two completions at split places. The same argument applies over totally real $F$ with totally real $D$ and totally real or CM $R$, using the simultaneous totally real potential automorphy input of \S8.4. The second assertion concerns tensor induction of a single upper curve.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(a) The alternating calculation.}
+
+Suppose on the field of a term we have two actual elliptic binaries $X,Y$ with independent geometric images. For an $A_5$ extension write $U,U'$ for the two finite threes, $V$ for the four and $W$ for the five. We have
+
+\begin{equation}\label{eq:8.11}\tag{8.11}
+U\otimes U'=V+W,\qquad
+                   V=\eta\,(S\otimes S'),
+\end{equation}
+where $S,S'$ are finite binary lifts from the two different projective actions and $\eta$ a finite scalar line. The first identity follows by multiplying the alternating table. For the second take the common binary cover of $A_5$ and its two conjugate planes. The central signs cancel in the tensor and its squared trace has mean one, so this is the four. Arbitrary linear lifts of the same projective actions alter the product by a finite line on the absolute group. In the actual application obtain the lifts over the real start and restrict them along the stated changes.
+
+All four tensors $XS,YS',XU,YU'$ have genuine matches by the binary tensor and binary by ternary theorems. They are cuspidal. Their endomorphism pole calculation uses the factorization of the two endomorphism parameters. The nontrivial finite types entering are the adjoint three for a plane, and a three and the five for a three. The elliptic adjoint has distinct angular exponents, excluding every translated dual coincidence with a finite type. Thus the constant contributes just one simple pole and the other terms are units. A translated dual coincidence across the two different curves is also impossible. Cancel the line by comparing endomorphisms, pass to the open kernel of the joint finite actions, and then use the two independent special linear factors as in \S2.7(c). At this step the finite endomorphism actions restrict to scalar copies of the trivial representation. In case of unequal ranks the pole is excluded already.
+
+Consequently $XYV$ with any line has the actual entire Rankin realization pairing $XS$ and $YS'$ with the scalar correction. For $XYW$ use
+
+\begin{equation}\label{eq:8.12}\tag{8.12}
+\Lambda(s,XYW\chi)=
+        \frac{\Lambda(s,(X\boxtimes U)\times((Y\boxtimes U')\chi))}
+             {\Lambda(s,(X\boxtimes S)\times((Y\boxtimes S')\eta\chi))}.
+\end{equation}
+The identity holds on the full local parameters and their duals. This gives the full equation with exterior units by division. The other finite types are immediate by pairing $X$, or its binary by ternary transfer, with $Y$. This is a statement for two degree-one inputs. The mixed triple has been expressed using available transfers, not a general triple-product assertion.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) The CM potential field.}
+
+In the alternating case simply take the simultaneous field of \S2.5 containing $R$ for the two binaries with avoidance $KR/R$. The finite real input at the real part of each elementary field, and the reduction of the finite twists, are exactly those of \S8.6. The two elliptic systems are simultaneously available by \S2.7 and (8.11)--(8.12) handle the new pair rather than a single symmetric power.
+
+In the symmetric case enlarge $R$ by $D$. Use the two systems of $A$ and its conjugate on $R$, with lower field $F$ and avoidance $KR/R$ in Theorem 7.1.11. This is legitimate even though neither need be defined over $F$. Obtain a CM field $B$ Galois over $F$ and containing $R$. For a solvable $J\le\operatorname{Gal}(B/F)$ put $X=B^J$, $J^+=J\cap\operatorname{Gal}(B/D)$. The two systems \textbf{do} descend as Galois systems to $XD=B^{J^+}$, so \S2.5(d) supplies both genuine binaries there. That proof is not applied over $X$ if $D$ is missing. On any tower $Z/X$ the two binaries are available on $ZD$. If $D\not\subset Z$ conjugation interchanges them, by uniqueness at good places. Apply the strong binary Asai observation of \S8.7 to get the rank-four cusp on $Z$. If $D\subset Z$ use their ordinary tensor instead. In each case the parameters are the actual restricted ones by the tensor-induction formula. Irreducibility after restriction to the field containing $D$ gives cuspidality by the same self-pairing argument.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) The finite terms and absence of poles on the boundary.}
+
+Resolve the unit on the $B$ side on the group over $T$ as in \S8.6. Every term after removal of multiplicity spaces is on such a $Z$, with one finite type and a line. For the alternating image use \S8.8(a) above. For the symmetric image use \S8.7 for the two fives and the actual Rankin products for the rest. The proof of exterior units in \S8.7 works unchanged since the conjugate curves are geometrically nonisogenous. The weight-one binaries, needed only for the finite inputs, are constructed at the real start. The two elliptic systems never have to be descended there. Integral projection with the trace-compatible additive character proves the result over $E$.
+
+The boundary-unit assertion at every height also gives vanishing of the corresponding nonconstant prime coefficients with Frobenius and line weights. This is a mixed moment, not a claim of the unrestricted pair law in the five-letter classes. If the two conjugate curves are geometrically isogenous the tensor can acquire a one-dimensional constituent after finite restriction, which is why the independence condition was imposed.
+
+
+\needspace{4\baselineskip}
+\subsection{The resulting surface moments}\label{subsec:8.9}
+Take a totally real $k$ and a Galois $K_0/k$ of group $A_5$ or $S_5$ with each real conjugation a double transposition. Take $F=k$ or a CM quadratic over $k$, $K=K_0F$. In the symmetric case take $D/F$ to be the sign field. In the alternating case take any quadratic $D/F$ as in \S3.1. Keep $A/D$, $R/F$ containing $D$ and $Y$ of \S3.1, allowing also the independent weight-two setting of \S3.2. No modularity premise or excluded invariant occurs.
+
+The following are \textbf{prime tests}. Multiply throughout by an arbitrary compatible relative class condition through $YR/Y$ and an arbitrary native unitary character of $Y$. For marked split tests one may instead use a relative condition through $YR/YD$ and a native line on $YD$. On the inert side a native upper line at the unique upper prime is also allowed. In the statements about laws use the untwisted conditional probability. On the split side use the actual ordered $A_5$ quotient. Its irreducibles have degrees $1,3,3',4,5$, with the prime denoting the other type of degree three.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(a) Results.}
+
+At split primes let $x,y$ be the two normalized traces on the marking. The means of $C_a(x)C_b(y)$ vanish in each of the following ranges, with positive support. A finite weight means the character, or any linear combination of the indicated characters.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\toprule
+Degrees, up to exchange & Allowed ordered finite weight \\
+\midrule
+$(a,0)$, $a>0$ & all \\
+$(a,1)$, $a>0$ & $1,3,3'$ \\
+$(1,1)$ & all \\
+$(2,1),(2,2)$ & $1,3,3',4$ \\
+arbitrary & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular both separate signed laws hold in every ordered class. In either five-cycle class they have the independent mixed moments through bidegree $(2,2)$ since the omitted character of degree five vanishes there. In elliptic normalization let $p=x+y$, $q=2+xy$. In every split class $\mathbb E p=0$, $\mathbb E p^2=2$, $\mathbb E q=2$. In either five-cycle class one gets also $\mathbb E(pq)=0$, $\mathbb E q^2=5$. Both statements pass to the corresponding unmarked conditions. For $a$ arbitrary the second row allows an arbitrary continuous function of $x$ against $y$ with those weights by polynomial approximation.
+
+At an inert prime let $z$ be the upper trace. Its first moment vanishes in \textbf{every} individual class through $YKR/Y$. In the symmetric case this separates the transposition, four-cycle and disjoint two- and three-cycles. In addition to the full law with just the real or CM record, the second character $C_2(z)$ has mean zero with the following extra weights on the exchanging component:
+
+\begin{equation}\label{eq:8.13}\tag{8.13}
+\begin{array}{ll}
+ S_5,\ D\text{ the sign field}: & 1,\ V,\\
+ A_5,\ D\text{ independent}: & 1,\ U,\ U',
+ \end{array}
+\end{equation}
+where $V$ is the ordinary four and $U,U'$ are the two threes. This is a weighted second-moment assertion. In the symmetric case the values of $V$ in the order of classes above are $(2,0,-1)$. Thus for the three conditional second-character means the known linear equations leave at most one direction, proportional to $(1,-1,1)$ with the ordinary class weights $10,30,20$.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) Auxiliary fields and small tensors.}
+
+Choose the common potential field $P$ of \S3.1 for the finite list of powers currently used, including any needed even powers through twice each degree for endomorphism counts. The group over $P$ on the ordered finite side is the full $A_5$. Indeed the products of two conjugates of the same real conjugation generate this perfect group by simplicity, and act trivially on every totally real or CM subfield in the normal CM closure setting, as in \S8.6. The sign field is included in $P$. After towers the group still contains this $A_5$, since a cyclic quotient kills it. Thus over $YD$ the ordered finite quotient is independent of the remaining $YR/YD$ record. In the symmetric case over $Y$ the joint image is the full fibre product with the common sign, also if the sign becomes trivial.
+
+Resolve only the finite record on the potential side, keeping the five-letter character in the test. At a term $Z=YP^J$ as in \S3.1 one has the ordered true powers on $ZD$. In the alternating case the finite action has genuine lifts over $Z$ by first using the totally real part of $P^J$ and then a quadratic or trivial step and towers. In the symmetric case use the ordered field for these lifts. They come from Tate lifting, Pilloni--Stroh Th\'eor\`eme 0.3 for the totally odd projective binary lifts and the adjoint, binary tensor and fourth-power transfers in \S8.3(a). At good places the two threes are adjoints of finite planes $S,S'$ and the four is $S\otimes S'$ up to a finite scalar. These statements need no global descent of the geometric systems to the real part. The induced four on the symmetric ground has its ordinary match by the Asai construction of \S8.1(a).
+
+Write $X_a$ for an actual positive degree $a$ geometric power on the ordered field. The six tensors $X_1 U$, $X_1 U'$, $X_1 S$, $X_1 S'$, $X_2 S$ and $X_2 S'$ are genuine by Ramakrishnan or Kim--Shahidi. They are cuspidal by factoring their incomplete Rankin endomorphism products. The geometric endomorphism decomposes into the even powers through $2a$ with inverse determinant corrections. The finite endomorphism is the line and the adjoint for a plane, and $1+U+5$ for $U$ with the corresponding formula for $U'$. Only the constant has a pole by independence from finite types. Indeed the geometric powers have distinct angular exponents while the finite types have equal exponents on the complex subgroup even after a common scalar twist. The simple pole gives one constituent. Across two different geometric positions no translated duality is possible for these cusps, by comparing the endomorphism characters on the kernel of the finite representations and then on the independent special linear groups. This reasoning uses the good Galois lists of the tensors and needs no attachment theorem for a nonregular cusp.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) Split verification.}
+
+The first row is the ordinary Rankin product with an actual finite type. For the second row put a finite three on the degree-one entry and pair with the other cusp. For the third and fourth rows use the good character identities
+
+\begin{equation}\label{eq:8.14}\tag{8.14}
+S\otimes S^\vee=1+U,\qquad
+          S\otimes S'=\eta^{-1} V,\qquad U\otimes U'=V+5.
+\end{equation}
+Here $\eta$ is the finite character of (8.11), and in this display $V$ is restricted to $A_5$. The first two identities realize all threes and the four for $1\le a,b\le2$, by putting one plane on each power and compensating the line. The last one uses a three on \textbf{each binary} and subtracts the known four. The five has values $(5,1,-1,0,0)$ at orders $1,2,3,5,5$ by the symmetric fourth identity or (8.14). Character expansion proves the five-cycle assertion. The constant-weight row is \S3.1. For the coefficient identities use $x^2=C_2(x)+1$, and the analogous formula for $y$.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(d) Inert verification.}
+
+Write $T_a=\operatorname{As}^+_{ZD/Z}(X_a)$ at good places, retaining only terms with $ZD/Z$ quadratic. Its trace on an exchanging Frobenius is the degree $a$ upper character. Project to that component by the quadratic character difference. For $a=1$ the true binary Asai cusp pairs with every finite type in the alternating case. In the symmetric case use the ordinary four and the relation $\operatorname{As}^+(U)=V+5$ of \S8.1. Thus the five is handled by the analytic Asai function of $X_1 U$ and subtraction of the four as in \S8.7. The finite sign and $V,5$ span all functions on the three odd classes together with the constant, by their values $(2,0,-1)$ and $(1,-1,1)$. Each analytic Asai input is a cusp and not conjugate dual up to twist by \S8.9(b). Thus this proof needs only partial products and their boundary units.
+
+For $a=2$ use the analytic Asai of the genuine six $X_2 S$. Tensor induction respects products. In the symmetric case $\operatorname{As}^+ S$ is $V$ times a finite line. Indeed restriction to the ordered subgroup gives the standard four projectively, since conjugation exchanges the two projective planes. Its projective centralizer is trivial by perfection and Schur, so the projective comparison extends downstairs, leaving a finite scalar. If an auxiliary term splits the quadratic there are no inert degree-one lifts. In the alternating case take $S$ from below, using its quadratic change. Then $\operatorname{As}^+(S|_{ZD})$ is $\det S$ times $U+\epsilon$, where $\epsilon$ is the quadratic character. Compensate the determinant and subtract the line contribution. Repeat for $U'$. These are precisely (8.13). For all these tests apply \S3.1(b)--(c) with the lower lines and determinant corrections. In particular we did not tensor an arbitrary symmetric power with a finite three by an unavailable general transfer.
+
+
+\section{Wreath products and further finite tests}\label{sec:9}
+
+\needspace{4\baselineskip}
+\subsection{The exchanged icosahedral threes}\label{subsec:9.1}
+\begin{theorem}
+Let $K/F$ have Galois group $(A_5\times A_5)\rtimes C_2$ with the transposition of the factors, $F$ totally real, and let $D$ be the quadratic field of the ordered factors. Suppose $D$ totally real and every real conjugation projects to a double transposition in both factors. Write $U$ for one of the irreducible threes of the first factor on $D$. Put
+\[
+W_9=\operatorname{As}^+_{D/F} U .
+\]
+\end{theorem}
+This is the rank-nine irreducible restricting to the external tensor of the two exchanged threes. Take a non-CM elliptic curve $A/D$ with actual binary cusp $\lambda$ there, and put $T=\operatorname{As}^+_{D/F}\lambda$. No condition on isogeny with the conjugate is required. For \textbf{every} native unitary Hecke character $\chi$ of $F$, the prescribed completed product
+
+\begin{equation}\label{eq:9.1}\tag{9.1}
+\Lambda_F(s,T W_9\chi)
+\end{equation}
+is entire, satisfies the precise completed equation and has no zeros on either closed exterior. This includes the opposite sign by twisting. Also $\Lambda_F(s,W_9\chi)$ itself is entire with the precise equation and exterior units. If $\lambda$ is the change of an elliptic binary $\pi$ on $F$, this supplies the whole-plane meromorphic equation and both exterior units for $\operatorname{Sym}^2\pi$ times $W_9\chi$. The last extraction is a division and the claim of entireness is for (9.1) before division.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(a) The factorization and its local meaning.}
+
+The two finite actions of the group over $D$ have independent images. In particular $U\otimes U^c$ is irreducible on that group, with $c$ interchanging the places in the tensor. This proves the asserted irreducibility. Its extension by positive tensor induction can also be read on the other coset by the trace of $U(g^2)$. The degree-nine Artin functions have equations by Brauer. They are entire also after each line twist, since $U$ has a genuine strong cusp upstairs by the totally odd binary and adjoint proof of \S8.3(a), and its conjugate cannot be a scalar twist of its dual. For a three-cycle in the first factor and identity in the second the traces are zero and three. The discussion of holomorphy in \S9.1(c) applies here with the binary absent.
+
+Choose a unitary $\nu$ on $D$ with diagonal restriction $\chi$, and set
+
+\[
+\Sigma=(\lambda\boxtimes U)\otimes\nu .
+\]
+This uses Kim--Shahidi over $D$. At \textbf{every} place the positive tensor induction of $\Sigma$ is exactly $T W_9\chi$, by the tensor slot identity of (8.2). Its functional equation with the prescribed gamma factors is the one proved in \S\S8.2 and 8.7(b). Those arguments use $U$ only as a strong finite three with the indicated lists of solvable local restrictions. They do not require that the two finite threes have the same kernel. In particular $D$ need not be the sign field of an $S_5$ action in the comparison argument. Here no ordinary four appears as a direct summand of $W_9$.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) The input is a cusp and is not conjugate self-dual.}
+
+Remove $\nu$ temporarily. The Rankin self-pairing at good primes of the six decomposes into those of
+
+\[
+(1+\operatorname{Ad}\lambda)(1+\operatorname{Ad}U).
+\]
+Here $\operatorname{Ad}U$ means the trace-free endomorphisms of the three, the sum of the three and the five on its $A_5$. This is just the exterior and symmetric square calculation. These types have actual cusps over $D$ by the binary lifts and their adjoint and fourth-power transfers. The adjoint of $\lambda$ is cuspidal since the geometric curve has no CM, by open image and the absence of a quadratic self twist. The nontrivial ordinary factors are regular and nonzero at one. For the mixed products, the only possible equal rank is three against three. The angular exponents of the elliptic adjoint are distinct while those of the finite three coincide on the complex subgroup. Thus the self-pairing has exactly the simple pole from the constant. The isobaric tensor is cuspidal. The twist does not change this conclusion.
+
+At good primes in the class of a three-cycle and identity the first coefficient of $\Sigma$ vanishes. For its conjugate dual it is three times the nonzero twisting scalar times the dual conjugate elliptic trace. There are such primes with nonzero latter trace. Indeed that class has positive density and the trace-zero primes of a non-CM elliptic curve have density zero by Serre's open image and Chebotarev, equally after conjugation. Thus even a norm translation cannot identify the two cusps. This excludes conjugate self-duality with every choice of $\nu$, including an imaginary norm adjustment. The argument works unchanged when $A$ comes from $F$.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) Entireness of the prescribed completion.}
+
+Use \cite[\S2.A, Remark 4.2 and Theorem 4.3(1)]{GrS}, for the cuspidal input $\Sigma$, normalizing the central character on positive reals by translation if necessary. Its analytic Asai function is entire. In the open half-plane $\Re s>0$ the prescribed finite and infinite factors are holomorphic, by temperedness of the elliptic, finite and line inputs. At the finitely many discrepant nonarchimedean places remove the analytic local factors by multiplying by reciprocal local polynomials and insert the prescribed ones. At split and infinite places use the ordinary Rankin parameters. This proves holomorphy of the true product in $\Re s>0$ without any local identification at omitted nonsplit places. The equation of \S9.1(a) and the identical argument on the dual now give entireness.
+
+For nonvanishing use the product of (9.1) and the same expression with $\epsilon\chi$, where $\epsilon$ is the quadratic character of $D/F$. This product is precisely the completed Rankin product over $D$ of $\Sigma$ with $\Sigma^c$, by the induction identity on the actual parameters. It has no translated pole by \S9.1(b) and is a unit on the closed right exterior. Since both factors are entire, each is a unit there. Reflection proves the other exterior. For the finite nine alone remove $\lambda$, using the preceding genuine three and Brauer reflection. The Rankin product has no translated pole for the same two-factor trace reason. This proves both conclusions.
+
+For $\lambda=\pi_D$, divide (9.1) by the finite nine with the twist $\epsilon\det\pi\,\chi$, since $T=\operatorname{Sym}^2\pi+\epsilon\det\pi$. This proves the last assertion. It neither asserts automorphy of a general degree-nine tensor induction nor uses it. In particular this computation supplies a family of entire high-degree products even when an individual symmetric-square quotient could have an interior pole.
+
+
+\needspace{4\baselineskip}
+\subsection{Cyclic towers and the two wreath products}\label{subsec:9.2}
+\textbf{Initial fields.} Take $k$ totally real, $K_0/k$ Galois of group $A_5\wr C_2$ or $S_5\wr C_2$, with the two positions exchanged by the displayed involution. Assume every real conjugation maps to a pair of double transpositions. Let $F=k$ or a CM quadratic extension of $k$, and put $K=K_0 F$. Write $G=\operatorname{Gal}(K/F)$ for the indicated wreath group. Write $D/F$ for the quadratic fixing the positions. All real places split in $D$ and all its scalar extensions. The field fixed by $P=A_5\times A_5$ in $K_0$ is totally real, since all real conjugations lie in $P$. In particular $F$ is disjoint from $K_0$ in the CM case. Indeed the products of two real conjugations at one base place generate $P$. One can vary each component of a double-transposition pair separately by conjugation and simplicity then gives each $A_5$. Thus the maximal CM or totally real portion of $K_0$ is contained in the totally real field fixed by $P$.
+
+Let $Z$ be a genuine tempered cuspidal binary on $D$ from one of the weight-two systems of \S2.6 in the CM case, or from a non-CM elliptic curve or a non-dihedral regular weight-two Hilbert binary in the real case. Require the binary Galois representation to remain irreducible on open subgroups and have special linear connected derived group. Put $T=\operatorname{As}^+_{D/F}Z$ on parameters. The only archimedean requirement on the finite representations is the double-transposition condition above.
+
+\begin{theorem}
+On every tower $Y/F$, including the empty tower, and against \textbf{every native unitary Hecke character} $\chi$ of $Y$, we have an entire completed product, exact functional equation and exterior units for
+\begin{equation}\label{eq:9.2}\tag{9.2}
+T|_Y\otimes W|_Y\otimes\chi
+\end{equation}
+\end{theorem}
+as follows.
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item In the alternating wreath take either extension $W$ of the tensor of the two corresponding threes. This gives degree 36.
+\item In the symmetric wreath let $J=P\rtimes C_2$ using the pure swap, let $W_9$ be either extension of the same tensor to $J$ and take $W=\operatorname{Ind}_J^G W_9$. This is irreducible of dimension 36 and gives an \textbf{entire degree-144 product}. The nine by itself is not a representation of the full symmetric wreath.
+\item One can multiply the finite factor by any positive sum of inductions of lines from cyclic towers over $Y$. In particular any further nilpotent relative finite twist is allowed. For the finite factor alone the same assertions hold without $T$ for tower lines and these positive inductions.
+\end{itemize}
+The claim concerns entireness of the displayed product, and does not assert that the finite 36 is automorphic. A divisor obtained by subsequently removing the signed determinant in a base-change example is not asserted entire.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(a) Alternating wreath.}
+
+The group over $Y$ still contains $P$, since the image of this perfect subgroup in any cyclic step is trivial. The finite binary lifts of each icosahedral projective action are actual over the ordered field. Start over its totally real part by the odd-weight-one theorem of Pilloni--Stroh, upgrade by the character argument of \S8.3(a) and change quadratically if necessary. The lifts and their adjoint threes have strong change to $YD$ by cyclic steps. Their projective images there retain both alternating factors. If $D\not\subset Y$, $YD/Y$ is quadratic. If $D\subset Y$, both slots are separately defined over $Y$.
+
+In the nonsplit case use the tensor-slot identity of \S8.1(b) as in \S9.1, then the full comparison of \S\S8.2 and 8.7 (including (8.5) for sums) to the actual binary over $YD$ and the finite three of the first factor. In the split case the formula is simply an ordinary Rankin product pairing the degree-six tensors of the two binaries with their respective threes. Both sixes are genuine cusps by the endomorphism count of \S9.1. Indeed the only additional elliptic input to that count was the actual adjoint and its distinct angular exponents. These also hold here. The first tensor and the second cannot be translated duals. A class with a three-cycle only on the first side gives zero trace there; the other side is a nonzero scalar times the corresponding binary trace off a natural density zero set by algebraic Chebotarev. Both tests can be imposed at once since this is a positive-density class in the relative image. The same argument excludes conjugate self-duality before the nonsplit Asai comparison. No independence between $Z$ and its conjugate is required.
+
+Thus in the split case the actual Rankin product is entire with both exteriors free of divisors. In the nonsplit case \cite[\S2.A, Remark 4.2 and Theorem 4.3(1)]{GrS} after the same global central translation gives entireness of the analytic Asai function, and temperedness permits insertion of the prescribed omitted factors on $\Re s>0$. The quotient comparison proves the actual equation, hence entireness everywhere. The product of the two signs is the ordinary Rankin product over $YD$, giving nonvanishing individually on both exteriors. For the finite factor alone use the two threes in place of the two sixes and Artin reflection by Brauer. Twisting by any native line uses extension of the line to id\`ele classes upstairs as in \S8.1. These arguments prove the result even on towers where the ordered quadratic splits.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) The symmetric wreath.}
+
+For the chosen irreducible of $P$, odd permutations within one coordinate exchange the two three-types. The stabilizer in $G$ is precisely $J$ since the pure swap preserves the selected matched pair, whereas changing either three to the other gives a different external tensor. Thus $[G:J]=4$. The two extensions induce irreducibly by Clifford theory, with the stated degrees. For unmatched choices of threes conjugate the pair and its inertia group by an odd permutation on one coordinate. The conjugate inertia group replaces $J$, since the pure swap would no longer preserve the chosen pair.
+
+Write $X=K^J$. It is inside the field of $P$, a two-extension of $F$. Thus it is reached by cyclic steps. The group over $X$ is an alternating wreath, ordered by $XD/X$ because $J\cap\operatorname{Gal}(K/D)=P$. Over $XD$ the two finite threes are genuine by the real-start argument of \S9.2(a). Over $X$ the restriction of $T$ is the Asai parameter of $Z|_{XD}$ by the two-slot rule. This binary is genuine by cyclic changes over $D$. In the CM case $X$ is the compositum of $F$ and the corresponding totally real fixed field over $k$.
+
+On extension to $Y$, use \textbf{all} components of $Y\otimes_F X$ with their respective conjugate data. Each is reached from its copy of $X$ by cyclic changes. Restriction of $Z$ to each ordered component is by towers over $D$, also if the ordered quadratic splits. The pullback of $\chi$ is a line there. Mackey and tensor projection express (9.2) as a positive product of the functions of \S9.2(a), including all local factors and cancellation of the induction constants globally. No isolated term of the Mackey sum was discarded. This proves the symmetric assertion.
+
+Finally project each extra induction from a tower over $Y$ and repeat on the larger tower. A finite nilpotent group has every irreducible induced from a line of a subnormal subgroup. Positivity is essential here. This establishes all the claimed entire products. The analytic Asai comparison still uses the precise multiplicativity input of \S8.2(c), and does not require a quantitative Asai estimate.
+
+
+\needspace{4\baselineskip}
+\subsection{Additional real or CM factors}\label{subsec:9.3}
+Use \S9.2, with $D/F$ the ordered quadratic. Take any non-CM elliptic curve over $D$, or a strongly irreducible weight-two system of \S2.6 there when $F$ is CM. Use its true rank-four tensor induction $T$ defined on parameters. Let $R/F$ be any Galois totally real or CM field. For $F$ CM this means CM. Let $Y/F$ be any cyclic tower. Take the same $W$ of degree nine or 36 in \S9.2. All products have the actual local factors.
+
+\begin{theorem}
+For every intermediate field $E$ of $YR/Y$, each tower $Z/E$, every native unitary character $\chi$ on $Z$ and every finite representation $\theta$ through $ZR/Z$,
+\begin{equation}\label{eq:9.3}\tag{9.3}
+\Lambda_Z(s,TW\theta\chi)
+\end{equation}
+is single-valued meromorphic on the whole plane, with the full equation and no zeros or poles on either closed exterior. Each is an integral quotient of entire functions of the type in \S9.2. No modularity or independence of the curve and its conjugate is assumed. No disjointness of $R$ from the finite extension is assumed. With a positive resolution and actual binary inputs as specified in \S9.3(c) it is entire. Without those two qualifications an assertion that the quotient is entire would require new work.
+\end{theorem}
+\needspace{3\baselineskip}
+\noindent \textbf{(a) Selecting the common field.}
+
+Put $S=K^P$ for the field of $P=A_5^2$, so $S$ is the ordered field for the alternating wreath and a two-extension containing it for the symmetric wreath. Adjoin $S$ to $R$, enlarging the finite group for $\theta$ by inflation. Here $S$ is totally real for the real start and CM for the CM start. The underlying total-real field $S_0$ inside $K_0$ is its maximal totally real subfield. In fact every real conjugation in $K_0$ lies in $P$ and its conjugates normally generate $P$. As in \S9.2 the products of real conjugations already generate $P$. Hence every CM or totally real Galois compositum over $F$ under consideration intersects $K$ in at most $S$. This is an assertion about the perfect factors only. The portion above the two-extension can have arbitrary common fields on the abelian and ordering side.
+
+Choose a finite Galois field $B/F$ containing the enlarged $R$. In the CM case take Theorem 7.1.11 over the enlarged $R$ with lower field $F$, for the binary on $D$ and its conjugate restricted to $R$. The output $B$ is CM. In the real case take simultaneous totally real potential automorphy over the real part of the enlarged $R$ with lower field $F$ (Barnet-Lamb--Gee--Geraghty--Taylor, Theorem 5.4.1), and then compose with $R$, at most a quadratic change. The systems on $D$ in this case are elliptic, hence regular with the required odd alternating polarization. In each case $K\cap B=S$. For every solvable $J\le\operatorname{Gal}(B/F)$ both ordered binaries are actually available over $B^J D$ and every tower from there. Indeed their Galois systems are defined over $D$ and we descend over $J\cap\operatorname{Gal}(B/D)$, not all of $J$. Use \S2.5 or \S2.6 in the CM case and corrected cyclic descent with the true elliptic systems in the real case.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) Projecting with the positive and negative terms separated.}
+
+Write $X=E\cap R$ with the enlarged $R$ and use $E=YX$. This follows by restriction to the Galois field $R$, since $Y\subseteq E\subseteq YR$. Thus $Z/X$ is a tower. Inflate $\theta$ to $\Gamma=\operatorname{Gal}(ZB/Z)$, viewed by restriction inside $\operatorname{Gal}(B/X)$. Resolve this character by integral Brauer induction from lines of elementary subgroups $J$. At the field of a term $Z B^J$ both elliptic binaries are available after adjoining $D$ by \S9.3(a), because $ZB^J/B^J$ is reached by cyclic steps. The line of the term can include $\chi$ by norm.
+
+For an alternating wreath work on each such field $V=ZB^J$. The finite group over $V$ still contains both alternating factors, since $B$ does not cut them down and towers can only cut the ordering quotient. The finite three on each ordered side is realized first over the real part of $B^J D$ by the two odd icosahedral actions, then by a quadratic or trivial change and towers. Indeed $B^J D$ meets the alternating closure only on the ordering side and adjoining the CM base cannot remove the alternating factors. Over $V$ we can therefore use the rank-six Asai computation of \S9.1 if $VD/V$ is quadratic, or the split Rankin computation of \S9.2 if it is trivial. Both give \textbf{entire} terms, with dual equations and exterior units. The argument excludes the Asai pole by a three-cycle on just one of the two finite sides, even for conjugate elliptic curves that are isogenous.
+
+For the symmetric wreath restrict the induction defining $W$ to each term. The orbit fields are obtained by adjoining the respective conjugate of $K^{P\rtimes C_2}$ to $V$, using the pure swap for this $C_2$. All are cyclic towers over $V$ since that field is inside $S$. To see the finite inputs there, first adjoin that conjugate to $B^J$ and then the ordered quadratic. This gives a totally real or CM field, containing $S$ since within the two-group the specified order-two swap subgroup meets the ordering kernel trivially. Both alternating groups remain full. Their real starts and all further cyclic changes exist as before. The ordered binary changes already supplied over $VD$ persist by towers. Thus every component has the alternating comparison with no division.
+
+Projecting each positive realization and applying the signed Brauer formula gives (9.3). All terms for the dual project with the same coefficients, and the products of the local induction constants for the trace-compatible additive characters are one. Every factor is an exterior unit. No upper field has to serve universally for infinitely many symmetric degrees in this proof.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) When there is no division.}
+
+If the ordered binary is actual on $XD$ with the true parameters, then on $Z$ itself the argument for the individual term works without the potential field. The degree-36 or degree-144 product is entire for all native line twists, and for every positive sum of tower-induced lines over $Z$. This includes the trivial additional finite twist. For example fix the totally real ordering field $D$ and consider non-CM elliptic curves over it. For a fixed enlarged $R$, remove the finite exceptional lists of Freitas--Le Hung--Siksek \cite[Theorem 5 and its proof in \S8]{FLHS} over all its totally real subfields containing $D$. Then any curve with invariant outside those lists has genuine matching on each required $XD$, by passing from the real part to the CM field when necessary. This uniform assertion concerns varying curves. The meromorphic theorem made no such deletions, and applies to genuinely nonmodular inputs in the sense of not assuming modularity.
+
+For a second example with no deletions, if the ordered binary is genuine to start with, $R/F$ is solvable and totally real or CM, and its Galois group is nilpotent, then the genuine changes to each $XD$ come by cyclic steps inside the nilpotent extension over $D$. Every further subgroup twist in the original nilpotent quotient uses a positive expansion. The added two-extension S causes no difficulty, since the group of the compositum embeds into a product of nilpotent groups. Thus the entire assertion holds with all those finite twists.
+
+
+\needspace{4\baselineskip}
+\subsection{Class weights on the two components}\label{subsec:9.4}
+Use $K_0/k,F,K,D,P=A_5^2$ and $S=K^P$ as in \S9.2. Thus the finite action is $J\wr C_2$ with $J=A_5$ or $S_5$, the ordered field is $D$, and $S/F$ is a totally real or CM two-extension containing $D$. Every real conjugation before the possible CM change is a pair of double transpositions. Take $R$ containing $S$ in \S3.1 and all the bases $Y$ there. Take the non-CM curve or the binary of \S3.2 on $D$ independent of its conjugate. One may multiply the following weights by any relative class indicator through $YR/Y$ and any native unitary line of $Y$. Use the marked ordered variant through $YR/YD$ on the split side. We write $U,U'$ for the two finite threes on one alternating factor.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(a) Exchanging classes.}
+
+In the full wreath product an exchanging element has form $g=(a,b)s$ with $s$ the pure swap. Its square is $(ab,ba)$. The full conjugacy class there is determined by the class of $h=ab$ in $J$, since conjugation by a pair reduces to $(h,1)s$. Keep the actual relative classes if the image has shrunk.
+
+In the alternating wreath the two positive extensions of the matched pairs $U\boxtimes U$ and $U'\boxtimes U'$ have traces $U(h)$ and $U'(h)$, by the tensor swap trace. In the symmetric wreath take the positive extension on $P\rtimes\langle s\rangle$ of one matched pair and induce as in \S9.2. Its character on this coset is
+
+\begin{equation}\label{eq:9.4}\tag{9.4}
+\operatorname{tr} W_{36}((a,b)s)=
+          \begin{cases}
+               U(h)+U'(h), & h\in A_5,\\
+               0, & h\notin A_5 .
+          \end{cases}
+\end{equation}
+Indeed the four cosets are sign pairs, and the fixed pairs solve $(r,t)=(\operatorname{sgn}(a)t,\operatorname{sgn}(b)r)$. There are two precisely for $h$ even. Conjugation to the inducing subgroup gives traces of $h$ conjugated respectively by even and odd elements. Their sum has values $6,-2,0,1$ at orders $1,2,3,5$ in $A_5$. Changing the swap sign negates these weights.
+
+Therefore on the inert component the first character $z$ has mean zero with each of the two alternating weights, or with (9.4) in the symmetric case. Indeed take half the difference between the first coefficients of (9.3) and its opposite sign. The boundary calculation gives the prime result. For the weight-two version use the same good calculation from \S3.1 and \S8.9 with one finite three on the ordered side. The finite-order determinant is handled separately by the native upper line. The full law with just the quotient through $S$ and $R$ is \S3.1. Formula (9.4) does not give a test separating the odd classes of $h$.
+
+At the full alternating image these extra weighted identities really are fewer than arbitrary first-moment conditions. The finite class space has dimension five with basis $1,U,U',4,5$. For example multiplying the independent inert measure in each class by $1+b\,\chi_5(h)z$ with $0<|b|<1/10$ preserves all these tests, the unconditional law and the finite masses, but changes the conditional first moments. On the symmetric image one can use any bounded nonzero function on the odd classes of $h$ of mean zero there instead of $\chi_5$, scaling $b$ accordingly. The class mass of $h$ in these models is uniform element counting since the product of uniform $a,b$ is uniform. These examples describe only the information in the given identities.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) Split classes.}
+
+Write the marked finite element $(a,b)$ on the ordered side and $x,y$ for the two elliptic traces. On the alternating wreath:
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item In every individual class condition on \textbf{one} of $a,b$, either individual angle has the full signed semicircle law. The mixed moment table of \S8.9 also works with that factor's character, regardless of which binary is labelled first. Thus the split coefficient conclusions of \S8.9 hold when just that factor is conditioned on a five-cycle.
+\item With a finite weight $\alpha(a)\beta(b)$ for each $\alpha,\beta$ in the span of $1,U,U'$, the mixed moment $xy$ cancels. This tests the product of two nontrivial weights on the two different simple groups, including unequal choices of the threes.
+\end{enumerate}
+For item 1 the first group over the ordered field has a totally real start and the representations of \S8.9(b). Ignore the second simple group. For item 2 put $U$ or $U'$ on the first binary and independently the chosen three on the second. The same cuspidality and translated dual argument as in \S8.9 applies, killing \textbf{both} finite actions on a common open subgroup for the endomorphism comparison. A trivial weight uses the binary without that tensor. This proves the assertion by Rankin theory after the signed resolution of the real or CM factor. One can use any native line of the ordered field.
+
+For the symmetric wreath the same two assertions hold in the subgroup over $YS$ for the two alternating groups. They hold also over $YD$ when both finite permutations are restricted to be even, by counting all degree-one lifts to $YS$ with the transported weights. More precisely this gives the average of the marked alternating test over the possible choices of orientations. In particular $(U+U')(a)(U+U')(b)$ on the even-even part does not require an orientation. For a single $S_5$ factor with either parity, each individual elliptic angle has the full signed law in each class of that factor, together with the $R$ condition. Indeed over the ordered field take the corresponding single symmetric extension. Its real start is the totally real ordered field inside $K_0$ and every remaining conjugation projects to a double transposition. Use \S8.4 and \S8.6, or their good-prime proof for weight two using \S3.1. Specifically, in the signed resolution a surviving symmetric five can be replaced by the tempered quadratic descent with sparse discrepancy proved in \S8.3(c) on the real start of each term. The sparse set pulls up through the CM and tower changes. Each geometric symmetric degree then pairs by ordinary Rankin with that candidate, with no pole by the angular exponents. The sign of the unused second factor may be specified through $S$ throughout. We have not fixed arbitrary full classes in \textbf{both} $S_5$ groups simultaneously.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) An additional higher test on a finite lift.}
+
+For an alternating wreath take a finite binary lift $B_0$ of the projective first plane over the ordered field, obtained over its real part as in \S8.3. Let $B_4=\operatorname{As}^+_{D/F}B_0$ on the finite absolute group. Then on the exchanging component both $C_1(z)$ and $C_2(z)$ have mean zero with the weight $\operatorname{tr}B_4(g)$ and arbitrary native lower line. This assertion without an additional $R$ weight holds on every cyclic tower from $F$ on which the exchange persists. The finite lift is fixed first.
+
+To verify the field choices, in the potential projection one needs an actual automorphic match for this \textbf{particular} lifted plane over each ordered auxiliary field. Start anew with the projective action over the totally real part there. Its odd binary match differs from the original restricted plane by a finite scalar character after the possible CM change, by projective equality. Correct by that character before the tower. Now use the actual tensor of the degree-one or degree-two geometric power with the lifted plane, of rank four or six. Its endomorphism pole count and the comparison with its conjugate are precisely those of \S8.9. Apply analytic Asai with the line, since the finite tensor induction and geometric tensor induction multiply at good places. In fact the same argument works with the $R$ weights of \S9.4(a) and all $Y$ there. The simplified tower formulation needs no additional choice of orientation.
+
+The weight on the lift is the trace of the plane at the square of an exchanging element. Its scalar is significant. In contrast with the single $S_5$ calculation (8.13), the two projective planes here live on different alternating factors. There is no ordinary linear degree-four tensor of these projective planes on $A_5^2$, as is already seen by restricting to one factor. Thus this higher test does not assert the second moment for a missing ordinary wreath class.
+
+Finally the analytic strength of (9.2) and (9.3) is different. With an actual ordered binary and the positive resolution of \S9.2 the degree-36 and degree-144 products are entire. Without modularity and with arbitrary real or CM Galois weights, (9.3) gives a meromorphic quotient with the full equation and both closed exteriors free of divisors. The assertions above need only the line of one.
+
+
+\needspace{4\baselineskip}
+\subsection{A ratio criterion for arbitrary finite twists}\label{subsec:9.5}
+Let $Y$ be a field of \S3.1 with $D_Y=YD$ still quadratic. Let $M/Y$ be \textbf{arbitrary finite Galois} containing $D_Y$, $G=\operatorname{Gal}(M/Y)$, $G_0=\operatorname{Gal}(M/D_Y)$, and $\epsilon$ the sign. The finite group here may be outside every closure studied above. Take the elliptic case first. Write $X_a$ and $X_b^c$ for the two upper unitary symmetric parameters. Put $T_m=\operatorname{As}^+_{D_Y/Y}X_m$. Use just the good Euler products and any fixed unitary line $\chi$ on the relevant field. The following implications hold \textbf{one test at a time}.
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item For $\tau$ irreducible on $G_0$ and $a+b>0$, single-valued meromorphic germs along the line of one for
+\end{enumerate}
+\begin{equation}\label{eq:9.5}\tag{9.5}
+L_{D_Y}(s,X_a X_b^c\tau\chi)
+\end{equation}
+suffice for the ordered prime cancellation of this character with this weight.
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item For $\sigma$ irreducible on $G$ nonzero somewhere off $G_0$ and $m>0$, single-valued meromorphic germs along that line for the \textbf{ratio}
+\end{enumerate}
+\begin{equation}\label{eq:9.6}\tag{9.6}
+\frac{L_Y(s,T_m\sigma\chi)}
+                  {L_Y(s,T_m\sigma\epsilon\chi)}
+\end{equation}
+suffice for the inert prime cancellation of this character with this weight. If $\sigma$ vanishes on that component the test is empty. One may take one representative per sign pair.
+
+In both cases the assumed germs are automatically units. Taking the tests for all degrees and finite irreducibles with trivial line would give full signed laws in every relative class, and hence on every intermediate by first-prime projection. This statement asks for no simultaneous continuation of the numerator and denominator of (9.6). They could even have the same boundary divisor. Interchanging the two signs just inverts the quotient.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(a) Removing the boundary-order question.}
+
+On the ordered field the first coefficient before the finite weight and line is $f=C_a(x)C_b(y)$. By \S3.1 the absolute value $|f|$ has second moment one and an atomless distribution. Indeed its square is a nonconstant polynomial and each level has zero product semicircle measure. By Chebotarev and character orthogonality the second moment of $|\tau|$ is one. The mean of $|f\tau|$ is \textbf{strictly} below one in upper limit. To see it, the distance of $|f|$ to the finite set of values of $|\tau|$ has strictly positive limiting mean square by continuity. Apply
+
+\[
+2|f\tau|=|f|^2+|\tau|^2-(|f|-|\tau|)^2.
+\]
+No independence of these two functions was used.
+
+On the inert component with its \textbf{conditional} counting measure, $f=C_m(z)$ has that same second-moment and atomless property. Further
+
+\begin{equation}\label{eq:9.7}\tag{9.7}
+\frac{2}{|G|}\sum_{g\notin G_0}|\sigma(g)|^2
+               =1-\langle\sigma,\epsilon\sigma\rangle_G=1.
+\end{equation}
+Indeed if the inner product is one the character vanishes identically there. Apply the same distance argument on that component. The first coefficient in (9.6) is $2\,\mathbf1_{G-G_0}\,f\sigma\chi$, so the conditional strict bound gives exactly the \textbf{unconditional} strict bound needed, with the factor two cancelled by the density. The higher prime powers of the logarithm are absolutely summable near one by good temperedness, including those from even powers where the difference vanishes.
+
+At every height the normalized real logarithm as in \S7.4 is thus bounded in absolute upper limit by a number strictly smaller than one by partial summation. Its limit for a meromorphic germ is an integer up to sign. Therefore it is zero. Apply the logarithmic derivative argument of \S3.1, which also works for a quotient, to obtain the claimed natural means. In particular no separate nonvanishing theorem, untwisted zero-free region, growth estimate or uniformity in degree is needed on the new finite twists.
+
+For a general weight-two system use $|f|$ unchanged, since determinant phases have modulus one. Insert the finite determinant indicators by lines on the ordered field or their diagonal restrictions as in \S6.2. If $D\subset Y$ already, (9.5) alone applies on $Y$ with its two ordered systems. The same criterion works on any further field for which the \textbf{unweighted} corresponding laws have independently been proved, regardless of how they were obtained.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(b) A version for powers and virtual finite weights.}
+
+For (9.5) let $Q_f,Q_\tau$ be increasing quantiles of the two absolute values under the unconditional laws just used. For (9.6) take both quantiles in the conditional exchanging measures. If a positive integer power $r$ of the indicated product or ratio has meromorphic germs, it suffices that
+
+\begin{equation}\label{eq:9.8}\tag{9.8}
+r\int_0^1 Q_f(u)Q_\tau(u)\,du<1,
+\end{equation}
+using $\sigma$ in the exchanging case. Indeed the maximum of the product integral over couplings is bounded by this integral by the joint tail formula. For two thresholds the joint tail is at most the minimum of the two marginal tails, attained by the increasing quantiles on a common uniform variable. Apply this to each subsequential limiting law, then to the absolute logarithm of the power. Divide its logarithmic derivative by $r$ after the integer-order argument. This works also for virtual characters with (9.8), or one can impose the original germ hypothesis on each constituent separately. Orthogonality does not give norm one for a general reducible weight.
+
+\needspace{3\baselineskip}
+\noindent \textbf{(c) What can be done unconditionally on a mixed intermediate.}
+
+Suppose instead $M/F=L/F$ is as in \S6.2 with $Y=F$ in this notation, and take a field $E=L^H$. For the unmarked surface on $E$ alone one may use much less than all classes. The relevant finite weight on $G$ is the permutation
+
+\[
+g\longmapsto |(G/H)^g|.
+\]
+On each component \textbf{separately} it suffices that this function be constant on the parts of (6.1). Indeed that component restriction is in the proved arithmetic span by \S\S6.1--6.2. The degree-one projection from $E$ has exactly these multiplicities. For a relative class combination replace the permutation by the induction of the class function. If $D\subset E$ and one wants the full labelled law, use $G_0/H$ and the ordered partition. This is an exact test for membership of the projected weight in this specific line-induction space. In particular, there is no reason to require the all-class centralizer condition for one unmarked field. Conversely failure of this test does not produce a failure of any prime law. The unrestricted germ criteria above are conditional precisely on the analytic input for the missing finite tests.
+
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\begin{thebibliography}{99}
+
+\bibitem{Cal} F. Calegari, The Artin conjecture for some $S_5$-extensions, \emph{Mathematische Annalen} 356 (2013), 191--207.
+
+\bibitem{FLHS} N. Freitas, B. V. Le Hung and S. Siksek, Elliptic curves over real quadratic fields are modular, \emph{Invent. Math.} 201 (2015), 159--206.
+
+\bibitem{PartI} D. Goel, Chebotarev--Sato--Tate laws hold for all 33 nongeneric abelian surface groups in number field towers, Part~I of this series (Sections 1--4, Theorems A and B), preprint, 2026.
+
+\bibitem{PartII} D. Goel, Hidden symmetries quadruple with each independent two-plane abelian surface, Part~II of this series (Sections 5--7 and Appendices A--B, Theorems C and D), companion paper, 2026.
+
+\bibitem{PartIV} D. Goel, Abelian surfaces match random-matrix averages in number field towers, Part~IV of this series (Sections 10--14 and Appendix C, Theorems F, G, H and I), companion paper, 2026.
+
+\bibitem{GrS} N. Grbac and F. Shahidi, Endoscopic transfer for unitary groups and holomorphy of Asai $L$-functions, \emph{Pacific Journal of Mathematics} 276 (2015), 185--211.
+
+\bibitem{Hen} G. Henniart, Sur la fonctorialit\'e, pour $\mathrm{GL}(4)$, donn\'ee par le carr\'e ext\'erieur, \emph{Mosc. Math. J.} 9 (2009), 33--45.
+
+\bibitem{He10} G. Henniart, Correspondance de Langlands et fonctions $L$ des carr\'es ext\'erieur et sym\'etrique, \emph{International Mathematics Research Notices} 2010 (2010), 633--673.
+
+\bibitem{He23} G. Henniart, Correspondance de Langlands et facteurs $\varepsilon$ des carr\'es ext\'erieur et sym\'etrique, \emph{Annales de la Facult\'e des Sciences de Toulouse}, s\'erie 6, 32 (2023), 639--653.
+
+\bibitem{PS} V. Pilloni and B. Stroh, Surconvergence, ramification et modularit\'e, \emph{Ast\'erisque} 382 (2016), 195--266.
+
+\bibitem{Ram02} D. Ramakrishnan, Modularity of solvable Artin representations of $\mathrm{GO}(4)$-type, \emph{Int. Math. Res. Not.} 2002, no. 1, 1--54.
+
+\bibitem{Sh85} F. Shahidi, Local coefficients as Artin factors for real groups, \emph{Duke Mathematical Journal} 52 (1985), 973--1007.
+
+\bibitem{Sh90} F. Shahidi, A proof of Langlands' conjecture on Plancherel measures; Complementary series for $p$-adic groups, \emph{Annals of Mathematics} 132 (1990), 273--330.
+
+\bibitem{Sh10} F. Shahidi, \emph{Eisenstein Series and Automorphic L-Functions}, American Mathematical Society Colloquium Publications 58, 2010.
+
+\bibitem{Va} I. Varma, Local-global compatibility for regular algebraic cuspidal automorphic representations when $\ell\ne p$, \emph{Forum of Mathematics, Sigma} 12 (2024), e21.
+
+\end{thebibliography}
+\end{document}

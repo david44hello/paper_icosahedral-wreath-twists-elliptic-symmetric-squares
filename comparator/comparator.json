@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "IcoWreath",
+  "definition_names": [],
+  "theorem_names": [
+    "IcoWreath.sec8_table_values",
+    "IcoWreath.sec8_1_characters",
+    "IcoWreath.eq8_1_asai_three",
+    "IcoWreath.sec8_1_sextic",
+    "IcoWreath.eq8_2_asai_mul",
+    "IcoWreath.eq8_5_asai_sum",
+    "IcoWreath.sec8_1c_asai_restriction",
+    "IcoWreath.eq8_6_parameter_identity",
+    "IcoWreath.eq8_10_ext_square",
+    "IcoWreath.sec8_3a_averages",
+    "IcoWreath.sec8_3c_spectra",
+    "IcoWreath.sec8_3c_sparse_exceptions",
+    "IcoWreath.sec8_6a_generation",
+    "IcoWreath.sec8_9_fivecycle_span",
+    "IcoWreath.sec8_9_split_moments",
+    "IcoWreath.sec8_9_fivecycle_moments",
+    "IcoWreath.eq8_13_odd_classes",
+    "IcoWreath.sec9_1_W9",
+    "IcoWreath.sec9_2_W36",
+    "IcoWreath.sec9_4a_exchanging_classes",
+    "IcoWreath.eq9_7_off_coset"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
