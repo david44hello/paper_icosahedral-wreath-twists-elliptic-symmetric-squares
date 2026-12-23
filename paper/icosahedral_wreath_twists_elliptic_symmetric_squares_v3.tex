@@ -8,7 +8,7 @@
 \usepackage{tikz,pgfplots}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
-\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue]{hyperref}
 
 \hypersetup{
   pdftitle={Elliptic Curves Break the Icosahedral Barrier, No Extra Assumptions Needed},
@@ -34,24 +34,30 @@
 
 \newcommand{\chronitem}[1]{\par\noindent\hangindent=2em\hangafter=1\hspace*{1em}\makebox[1em][l]{\textbullet}#1}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.1\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 17, 2026.\footnotemark[1]\quad This version: December 18, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25349377}{December 17, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/AJBWN.NDIRD}{mathpreprints.org/AJBWN.NDIRD}
 \end{center}
 \vspace{0.35\baselineskip}
 
 \begin{abstract}
-This is Part~III of a series on Chebotarev--Sato--Tate laws for abelian surfaces in towers of number fields. Let $K/F$ be an $S_5$-extension of a totally real field in which every complex conjugation is a double transposition. For any non-CM elliptic curve over $F$, the symmetric square twisted by either irreducible five-dimensional representation of $S_5$ has meromorphic continuation to the whole plane, the completed functional equation with the prescribed local factors, and no zeros or poles on the two closed exterior half-planes in unitary normalization, also after any unitary Hecke twist. No modularity hypothesis on an icosahedral binary and no zero-free hypothesis on a zeta function is needed. For the wreath products $A_5\wr C_2$ and $S_5\wr C_2$ whose complex conjugations are pairs of double transpositions, the corresponding $L$-products of a tempered non-CM elliptic binary on the ordering field have degrees $36$ and $144$ and are entire. With additional totally real or CM Galois factors and no binary modularity assumption we obtain meromorphic continuation, the completed equation and units on the exterior half-planes. Parts of the results are verified in Lean.\footnotemark[2]
+This is Part~III of a series on Chebotarev--Sato--Tate laws for abelian surfaces in towers of number fields. Let $K/F$ be an $S_5$-extension of a totally real field in which every complex conjugation is a double transposition. For any non-CM elliptic curve over $F$, the symmetric square twisted by either irreducible five-dimensional representation of $S_5$ has meromorphic continuation to the whole plane, the completed functional equation with the prescribed local factors, and no zeros or poles on the two closed exterior half-planes in unitary normalization, also after any unitary Hecke twist. No modularity hypothesis on an icosahedral binary and no zero-free hypothesis on a zeta function is needed. For the wreath products $A_5\wr C_2$ and $S_5\wr C_2$ whose complex conjugations are pairs of double transpositions, the corresponding $L$-products of a tempered non-CM elliptic binary on the ordering field have degrees $36$ and $144$ and are entire. With additional totally real or CM Galois factors and no binary modularity assumption we obtain meromorphic continuation, the completed equation and units on the exterior half-planes.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC):
-\chronitem{\textbf{2026-12-17, 21:53 UTC --- v1 (Zenodo / DataCite DOI, first public release):} Registered \href{https://doi.org/10.5281/zenodo.25349377}{doi:10.5281/zenodo.25349377} (latest version at \href{https://doi.org/10.5281/zenodo.25349376}{doi:10.5281/zenodo.25349376}).}
-\chronitem{\textbf{2026-12-18, 00:53 UTC --- v1 (GitHub):} PDF, \LaTeX{} source and Lean 4 formalization posted on \href{https://github.com/david44hello/paper_icosahedral-wreath-twists-elliptic-symmetric-squares/tree/v1}{GitHub} (tag v1).}
-\chronitem{\textbf{2026-12-18, 16:47 UTC --- v2 (Zenodo / DataCite DOI):} Registered \href{https://doi.org/10.5281/zenodo.25388324}{doi:10.5281/zenodo.25388324} (the same text is on \href{https://github.com/david44hello/paper_icosahedral-wreath-twists-elliptic-symmetric-squares/tree/v2}{GitHub} as tag v2). The mathematics is unchanged; v2 updates the page-one description of the Lean formalization and the acknowledgments.}}
-\footnotetext[2]{Parts of the results are verified in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Lean source: \url{https://github.com/david44hello/paper_icosahedral-wreath-twists-elliptic-symmetric-squares/tree/v2/lean}). Details: The following are verified: the finite group-theoretic and character identities (8.1), (8.5), (8.10), (9.4), (9.7), and (8.6) for the finite data without the line twist, together with the degrees and character norms of the wreath traces of degrees 9 and 36; and, given the stated limits of prime means and the analytic input as hypotheses, the moments of Section~8.9 and the Landau step of Section~8.3(c). Mathlib has no automorphic representations and no automorphic $L$-functions, so Theorem E and the other results on meromorphic continuation, functional equations and nonvanishing remain outside Lean. The identities on the binary icosahedral group used in Sections 8.4--8.8 are not formalized.}
+{\renewcommand{\footnotesize}{\fontsize{5.8}{6.6}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_icosahedral-wreath-twists-elliptic-symmetric-squares/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-17, 21:53 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25349377}{doi:10.5281/zenodo.25349377} (latest \href{https://doi.org/10.5281/zenodo.25349376}{25349376}) $\cdot$ \href{https://github.com/david44hello/paper_icosahedral-wreath-twists-elliptic-symmetric-squares/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.04534}{Hexagon 2612.04534}
+\item \textbf{2026-12-18, 16:47 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25388324}{doi:10.5281/zenodo.25388324} $\cdot$ \href{https://github.com/david44hello/paper_icosahedral-wreath-twists-elliptic-symmetric-squares/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 14:35 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25568493}{doi:10.5281/zenodo.25568493} $\cdot$ \href{https://github.com/david44hello/paper_icosahedral-wreath-twists-elliptic-symmetric-squares/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_icosahedral-wreath-twists-elliptic-symmetric-squares/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 18 of 21 checked statements are proved unconditionally (character norm and value tables in~Section~8.1, trace and tensor-induction identities~8.1, 8.2, 8.5, 8.6, and~8.10, sextic permutation and Asai-restriction steps in~Section~8.1, binary-icosahedral averages and spectrum-gap bounds in~Section~8.3, alternating-group generation in~Section~8.6, five-cycle and odd-class spans in~Section~8.9 and display~8.13, degree-9 and degree-36 character norms and traces in~Sections~9.1 and~9.2, exchanging-class conjugacy in~Section~9.4, and off-coset identity~9.7), and 3 (the sparse-exception Landau bound of~Section~8.3, and the split-class and five-cycle moment deductions of~Section~8.9) are proved from unformalized Rankin, Brauer, and Rankin--Selberg prime-mean vanishing and analytic-continuation inputs established in~Sections~8.3 and~8.9 of this paper together with trace alternatives, finite norm fibers, and eventually nonempty samples, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Full~Theorem~E, automorphic L-functions, Langlands--Shahidi theory, class field theory, representation realizations, completed functional equations, and the analytic theorems of~Sections~8.1--9.5 are not formalized as stated.}
+}
 \setcounter{footnote}{2}
 
 \section*{Introduction}
@@ -845,7 +851,7 @@ On each component \textbf{separately} it suffices that this function be constant
 
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
 
